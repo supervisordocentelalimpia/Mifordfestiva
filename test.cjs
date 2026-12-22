@@ -1,0 +1,20 @@
+const fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const dev=process.env.FESTIVA_TEST_ADMIN||'a'.repeat(64), grid=new Map(), project=new Map([['FESTIVA_SHEET_ID','fake'],['FESTIVA_PHOTO_FOLDER','fake'],['FESTIVA_ADMIN_KEY',dev]]);
+function sheet(name){if(!grid.has(name)) return null;const tab=grid.get(name);return {getMaxColumns:()=>26,insertColumnsAfter(){},getLastRow:()=>tab.length,setFrozenRows(){},appendRow(row){tab.push(row)},getRange(row,col,n=1,w=1){return {getValues:()=>Array.from({length:n},(_,j)=>Array.from({length:w},(_,i)=>tab[row+j-1]?.[col+i-1]??'')),getDisplayValues(){return this.getValues().map(r=>r.map(v=>String(v).replace(/^'/,'')))},setNumberFormat(){return this},setValues(vals){vals.forEach((r,j)=>{tab[row+j-1]??=[];r.forEach((v,i)=>tab[row+j-1][col+i-1]=v)});return this},setValue(v){return this.setValues([[v]])}}}}}
+const fakeFolder={getSharingAccess:()=>0,getEditors:()=>[],getViewers:()=>[]}, context=vm.createContext({PropertiesService:{getScriptProperties:()=>({getProperty:k=>project.get(k)})},SpreadsheetApp:{openById:()=>({getSheetByName:sheet,insertSheet:n=>{grid.set(n,[]);return sheet(n)}})},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},Utilities:{base64EncodeWebSafe:b=>b.toString('base64url'),computeHmacSha256Signature:(s,k)=>crypto.createHmac('sha256',k).update(s).digest(),getUuid:()=>crypto.randomUUID()},DriveApp:{Access:{PRIVATE:0},getFolderById:()=>fakeFolder},ScriptApp:{getService:()=>({getUrl:()=>'https://example.test/exec'})}});
+vm.runInContext(fs.readFileSync(__dirname+'/Code.gs','utf8'),context);
+context.setupFestiva_();const {getData,saveRecord,createAccess,listAccess,revokeAccess,deleteRecord}=context;
+assert.equal(getData('').role,'demo');
+assert.throws(()=>saveRecord('',{title:'No'}));
+const item=saveRecord(dev,{title:'=TEST',description:'Público para familia',diagnosis:'Privado',cost:100,share:true,date:'2023-12',precision:'mes'});
+const person=createAccess(dev,'Familia',30,'viewer'), key=new URL(person.url).hash.slice(8);
+assert.equal(getData(key).role,'viewer');assert.equal(getData(key).records[0].title,'=TEST');assert.equal(getData(key).records[0].cost,'');assert.equal(getData(key).records[0].diagnosis,'');
+assert.equal(grid.get('Historial')[1][20],"'=TEST");assert.throws(()=>saveRecord(key,{title:'Inyección'}));
+const tech=new URL(createAccess(dev,'Taller',30,'contributor').url).hash.slice(8);
+saveRecord(tech,{title:'Aporte',share:true,id:item.id,requestId:'retry-1'});
+saveRecord(tech,{title:'Aporte',share:true,id:item.id,requestId:'retry-1'});
+assert.equal(getData(dev).records.length,2);assert.equal(getData(key).records.length,1);assert.equal(getData(dev).records[0].status,'Por revisar');
+assert.equal(listAccess(dev).length,2);assert.ok(!JSON.stringify(listAccess(dev)).includes(key));revokeAccess(dev,person.id);assert.equal(getData(key).role,'demo');
+deleteRecord(dev,item.id);assert.equal(getData(dev).records.length,1);
+assert.throws(()=>saveRecord(dev,{title:'Fecha imposible',date:'2026-02-30'}));
+console.log('OK: acceso, consulta privada, aporte idempotente, revocación, archivo, validación de fechas y fórmulas.');
