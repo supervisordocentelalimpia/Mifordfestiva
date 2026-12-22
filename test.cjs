@@ -1,7 +1,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),assert=require('node:assert/strict');
-const dev=process.env.FESTIVA_TEST_ADMIN||'a'.repeat(64), grid=new Map(), project=new Map([['FESTIVA_SHEET_ID','fake'],['FESTIVA_PHOTO_FOLDER','fake'],['FESTIVA_ADMIN_KEY',dev]]);
+const dev=process.env.FESTIVA_TEST_ADMIN||'a'.repeat(64), grid=new Map(), project=new Map([['FESTIVA_SHEET_ID','fake'],['FESTIVA_PHOTO_FOLDER','fake'],['FESTIVA_ADMIN_KEY',dev],['FESTIVA_SITE_URL','https://fixture.github.io/fake/']]);
 function sheet(name){if(!grid.has(name)) return null;const tab=grid.get(name);return {getMaxColumns:()=>26,insertColumnsAfter(){},getLastRow:()=>tab.length,setFrozenRows(){},appendRow(row){tab.push(row)},getRange(row,col,n=1,w=1){return {getValues:()=>Array.from({length:n},(_,j)=>Array.from({length:w},(_,i)=>tab[row+j-1]?.[col+i-1]??'')),getDisplayValues(){return this.getValues().map(r=>r.map(v=>String(v).replace(/^'/,'')))},setNumberFormat(){return this},setValues(vals){vals.forEach((r,j)=>{tab[row+j-1]??=[];r.forEach((v,i)=>tab[row+j-1][col+i-1]=v)});return this},setValue(v){return this.setValues([[v]])}}}}}
 const fakeFolder={getSharingAccess:()=>0,getEditors:()=>[],getViewers:()=>[]}, context=vm.createContext({PropertiesService:{getScriptProperties:()=>({getProperty:k=>project.get(k)})},SpreadsheetApp:{openById:()=>({getSheetByName:sheet,insertSheet:n=>{grid.set(n,[]);return sheet(n)}})},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},Utilities:{base64EncodeWebSafe:b=>b.toString('base64url'),computeHmacSha256Signature:(s,k)=>crypto.createHmac('sha256',k).update(s).digest(),getUuid:()=>crypto.randomUUID()},DriveApp:{Access:{PRIVATE:0},getFolderById:()=>fakeFolder},ScriptApp:{getService:()=>({getUrl:()=>'https://example.test/exec'})}});
+context.ContentService={MimeType:{JSON:'json'},createTextOutput:value=>({value,setMimeType(){return this;}})};
 vm.runInContext(fs.readFileSync(__dirname+'/Code.gs','utf8'),context);
 context.setupFestiva_();const {getData,saveRecord,createAccess,listAccess,revokeAccess,deleteRecord}=context;
 assert.equal(getData('').role,'demo');
@@ -18,3 +19,15 @@ assert.equal(listAccess(dev).length,2);assert.ok(!JSON.stringify(listAccess(dev)
 deleteRecord(dev,item.id);assert.equal(getData(dev).records.length,1);
 assert.throws(()=>saveRecord(dev,{title:'Fecha imposible',date:'2026-02-30'}));
 console.log('OK: acceso, consulta privada, aporte idempotente, revocación, archivo, validación de fechas y fórmulas.');
+
+const post=(action,args,type='text/plain')=>JSON.parse(context.doPost({postData:{type,contents:JSON.stringify({action,args})}}).value);
+assert.equal(JSON.parse(context.doGet().value).service,'Mi Festiva');
+assert.equal(post('getData',['']).result.role,'demo');
+assert.equal(post('getData',[dev]).result.role,'admin');
+assert.equal(post('getData',[key]).result.role,'demo');
+assert.equal(post('getData',[dev],'application/json').ok,false);
+assert.equal(post('saveRecord',['',{title:'No autorizado'}]).ok,false);
+assert.equal(post('setupFestiva_',[]).ok,false);
+assert.equal(post('constructor',[dev]).ok,false);
+assert.match(post('createAccess',[dev,'Papá',3,'viewer']).result.url,/^https:\/\/fixture\.github\.io\/fake\/#access=/);
+console.log('OK: API permite solo operaciones previstas, protege datos y apunta a GitHub Pages.');
