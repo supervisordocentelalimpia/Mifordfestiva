@@ -1,8 +1,18 @@
 const HIST = ['id','fecha','precision_fecha','tipo','sistema','descripcion','diagnostico','trabajo_realizado','resultado','kilometraje','unidad_odometro','costo_repuestos','costo_mano_obra','moneda','responsable','estado','fuente','evidencia_url','proxima_fecha','proximo_km','titulo','foto_id','compartir','archivado','solicitud_id'];
 const ACC = ['id','etiqueta','rol','vence_ms','revocado','digest'];
 const FOTO = ['id','titulo','drive_id','compartir','tipo'];
-function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Index').setTitle('Mi Festiva').addMetaTag('viewport','width=device-width, initial-scale=1');
+function json_(payload) { return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON); }
+function doGet() { return json_({service:'Mi Festiva',version:1}); }
+function doPost(e) {
+  const body=e&&e.postData&&e.postData.contents;
+  if(typeof body!=='string'||body.length>690000 || !/^text\/plain(?:;|$)/i.test(e.postData.type||''))return json_({ok:false,error:'Solicitud inválida.'});
+  const actions={getData,saveRecord,deleteRecord,createAccess,listAccess,revokeAccess,addPhoto};
+  const arity={getData:1,saveRecord:2,deleteRecord:2,createAccess:4,listAccess:1,revokeAccess:2,addPhoto:2};
+  try{
+    const req=JSON.parse(body),name=req&&req.action,args=req&&req.args;
+    if(typeof name!=='string'||!Object.prototype.hasOwnProperty.call(actions,name)||!Array.isArray(args)||args.length!==arity[name])return json_({ok:false,error:'Operación inválida.'});
+    return json_({ok:true,result:actions[name](...args)});
+  }catch(_){return json_({ok:false,error:'No se completó la operación. Revisa tus permisos o los datos ingresados.'});}
 }
 function cfg_() { return PropertiesService.getScriptProperties(); }
 function sheet_(name) { const id=cfg_().getProperty('FESTIVA_SHEET_ID'); if(!id) throw new Error('Base no configurada.'); return SpreadsheetApp.openById(id).getSheetByName(name); }
@@ -83,8 +93,8 @@ function deleteRecord(token,id){
   admin_(token);return lock_(()=>{const s=sheet_('Historial'),n=rows_(s,HIST.length).findIndex(r=>r[0]===id&&r[0]);if(n<0)throw new Error('No se encontró el registro.');s.getRange(n+2,24).setValue(new Date().toISOString());return {ok:true};});
 }
 function createAccess(token,label,days,role){
-  admin_(token);const url=ScriptApp.getService().getUrl();
-  if(!url||!/\/exec$/.test(url))throw new Error('Primero publica la versión de producción.');
+  admin_(token);const url=cfg_().getProperty('FESTIVA_SITE_URL');
+  if(!url||!/^https:\/\/[a-z0-9-]+\.github\.io\/[a-z0-9._-]+\/$/i.test(url))throw new Error('Primero publica la versión de producción.');
   if(!['viewer','contributor'].includes(role))throw new Error('Permiso no válido.');
   const ttl=Number(days);if(!Number.isInteger(ttl)||ttl<1||ttl>365)throw new Error('Elige una vigencia de 1 a 365 días.');
   return lock_(()=>{const id=id_(),key=cfg_().getProperty('FESTIVA_ADMIN_KEY'),t=id+'.'+dig_('access:'+id,key);const s=sheet_('Accesos');s.appendRow([id,safe_(label,60)||'Enlace',role,String(Date.now()+ttl*86400000),'',dig_('stored:'+t,key)]);return {url:url+'#access='+encodeURIComponent(t),id};});
