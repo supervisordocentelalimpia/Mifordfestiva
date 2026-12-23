@@ -15,3 +15,12 @@ Bitácora de un Ford Festiva automático de 1993. El sitio estático vive en Git
 - Para probar localmente: `python -m http.server 4173 --directory docs`, luego abrir `http://localhost:4173`.
 - `node test-frontend.cjs`: formatos de CSV, entradas de muestra, enlaces y controles de privacidad. `node --check docs/drive.mjs`: sintaxis del módulo 3D. Prueba las rutas en navegadores de escritorio y móvil con información ficticia.
 - Los archivos Apps Script en la raíz y en `private-app/` son prototipos **no activos** en la web pública. No se reemplaza el formulario por un servicio anónimo que ejecute con permisos del propietario. Cualquier integración directa debe verificarse con una hoja ficticia y una sesión autenticada antes de apuntar a la base real.
+
+## Referencias y límites de esta versión
+
+- [Folleto Ford Festiva 1993](https://xr793.com/wp-content/uploads/2019/03/1993-Ford-Festiva.pdf): referencia de época para la cabina y los tipos de componentes. No identifica el motor, caja, frenos ni intervalos exactos de un vehículo en otro mercado.
+- [MASHINA](https://github.com/kosavan/mashina) y [LubeLogger](https://lubelogger.com/): referencias para bitácora, respaldos e inspecciones. No se copiaron sus bases ni servicios. La bitácora nueva y el checklist guardan localmente; exportan y restauran respaldos JSON, pero no sincronizan con Sheets. La hoja y el registro en Google siguen separados y privados.
+- [drive-game](https://github.com/esc5221/drive-game) y [SpeedRacer](https://github.com/rahil-algobear/SpeedRacer): referencias técnicas. No se reutilizaron sus coches, texturas ni escenarios. En cualquier reutilización futura, revisar el permiso de los recursos por separado.
+- La cabina es una reconstrucción de época y no pretende representar el estado exacto de la unidad. El manejo es arcade y no pretende representar la mecánica o rendimiento del vehículo de Ernesto.
+
+- Los títulos de garaje y circuito usan una adaptación local del efecto holográfico: líneas, color cian y revelado con modo de movimiento reducido. No cargan React ni otro contexto 3D.

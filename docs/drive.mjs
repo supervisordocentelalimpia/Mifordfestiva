@@ -85,6 +85,16 @@ const courses=[
  [-62,111],[-118,73],[-137,15],[-114,-57],[-52,-81],[17,-63],[59,-121],[121,-87],[132,-24],[95,17],[102,81],[65,121],[1,134]
 ];
 const ROAD=6.6, STEP=440;
+// Eight ordered checkpoints count a completed forward lap, not a start-line bounce.
+const START_GATE=Math.round(STEP*.035);
+const LAP_GATES=Object.freeze(Array.from({length:8},(_,k)=>(START_GATE+Math.round((k+1)*STEP/8))%STEP));
+export function advanceLapGate(next,previous,current,forward,onRoad) {
+ const step=(current-previous+STEP)%STEP, distance=(LAP_GATES[next]-previous+STEP)%STEP;
+ if(forward&&onRoad&&step>0&&step<=9&&distance>0&&distance<=step){
+  return next===LAP_GATES.length-1?{next:0,complete:true}:{next:next+1,complete:false};
+ }
+ return {next,complete:false};
+}
 const curve=()=>new T.CatmullRomCurve3(courses.map(([x,z])=>v(x,0,z)),true,'centripetal');
 function ribbon(scene,pts,width,y,mat) {
  const n=pts.length, p=[],id=[];
@@ -222,7 +232,7 @@ const stageCss=`
 .fs-stage .fs-gear{float:right;background:#344f56;padding:.22rem .4rem;border-radius:5px;color:#ecf2ec;line-height:1}
 .fs-stage .fs-tach{height:3px;border-radius:99px;background:#d6ece82d;overflow:hidden;margin-top:.36rem}
 .fs-stage .fs-tach i{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#82e5d6,#fdac78)}
-.fs-stage .fs-caption{font-size:.66rem;letter-spacing:.095em;line-height:1.2;color:#dbdfd1}
+.fs-stage .fs-clock{display:flex;flex-wrap:wrap;gap:.2rem .53rem;font-size:.625rem;font-variant-numeric:tabular-nums;color:#c2d6d6;margin-top:.26rem}.fs-stage .fs-clock b{color:#fff9e8;font-weight:690}.fs-stage .fs-caption{font-size:.66rem;letter-spacing:.095em;line-height:1.2;color:#dbdfd1}
 .fs-stage .fs-tools button{display:flex;align-items:center;justify-content:center;gap:.35rem;background:#0b171ce7;border-radius:12px;border:1px solid #c4dfde55;white-space:nowrap}
 .fs-stage .fs-tools button span{font-size:.75rem}
 .fs-stage .fs-options{position:absolute;right:12px;top:65px;max-width:calc(100% - 24px);width:235px;padding:.9rem;display:grid;gap:.65rem;background:#0c1b21fa;border:1px solid #9edcda5c;border-radius:14px;pointer-events:auto;box-shadow:0 1rem 2rem #07151965}
@@ -230,6 +240,9 @@ const stageCss=`
 .fs-stage .fs-choice{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
 .fs-stage .fs-choice [aria-pressed=true]{background:#79dece;color:#14252b;font-weight:800}
 .fs-stage .fs-cam-copy{font-size:.79rem;color:#b6c8c6}
+.fs-stage .fs-options select{display:block;margin-top:.27rem;width:100%;min-height:38px;font:inherit;color:#edf1e8;background:#1d3035;border:1px solid #a1c8c67a;border-radius:8px;padding:.4rem .5rem}
+.fs-stage .fs-view{position:absolute;left:50%;top:9px;transform:translateX(-50%);background:#10201fd9;color:#edf1e8;padding:.25rem .45rem;border-radius:5px;font-size:.6rem;font-weight:680;letter-spacing:.075em;white-space:nowrap}
+@media(max-width:720px){.fs-stage .fs-view{top:4.65rem}}
 .fs-stage .fs-keys{bottom:14px}
 .fs-stage .fs-keys .fs-wheel{display:grid;place-items:center;background:radial-gradient(circle,#112329e8 30%,#112329af);border:1px solid #b9d8d666;border-radius:50%;width:clamp(85px,22vw,105px);height:clamp(85px,22vw,105px);padding:.34rem;box-shadow:0 .45rem 1.3rem #07151990;position:relative}
 .fs-stage .fs-wheel svg{height:100%;width:100%;transform:rotate(var(--fs-rotation,0deg));stroke:none;pointer-events:none}
@@ -258,12 +271,12 @@ function releaseScene(scene) {
   }
  });
 }
-export async function mountStage(root,mode){
+export async function mountStage(root,mode,options={}){
 
  const hero=mode==='hero', garage=mode==='garage'||hero, controller=new AbortController(), signal=controller.signal;
  const host=document.createElement('section');host.className='fs-stage'+(hero?' fs-hero':'')+(garage?'':' fs-drive');
- host.innerHTML=`<style>${stageCss}</style><div class="fs-viewport"><div class="fs-hud">${hero?`<div class="fs-hero-tools"><button data-action="reset" type="button" aria-label="Centrar vista 3D" title="Centrar vista 3D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11a10 10 0 1 1-3.1-7.2M22 3v8h-8"/></svg></button></div>`:garage?`<div class="fs-top"><div><span class="fs-eyebrow">Garaje digital</span><span class="fs-caption">MODELO ILUSTRATIVO</span></div><button data-action="reset" type="button">Centrar</button></div>`:`<div class="fs-top"><div class="fs-meter"><div><strong class="fs-speed">0</strong><span class="fs-unit">km/h</span><b class="fs-gear" title="Marcha">D</b></div><div class="fs-tach"><i></i></div><span class="fs-caption">PASEO POR LA COSTA · VUELTA 1</span></div><div class="fs-tools"><button data-action="camera" type="button" aria-label="Cambiar cámara" title="Cambiar cámara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Cámara</span></button><button data-action="reset" type="button" aria-label="Volver a la salida" title="Volver a la salida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3m0 1h12l-2 4 2 4H5"/></svg><span>Salida</span></button><button data-action="settings" type="button" aria-expanded="false" aria-label="Ajustes de conducción" title="Ajustes de conducción"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M9 3v4m6 3v4m-6 3v4"/></svg><span>Ajustes</span></button></div></div><div class="fs-options" hidden><strong>Controles</strong><div class="fs-choice" role="group" aria-label="Dirección táctil"><button type="button" data-control="wheel" aria-pressed="true">Volante</button><button type="button" data-control="buttons" aria-pressed="false">Flechas</button></div><label><input type="checkbox" data-sound> Sonido del motor</label><span class="fs-cam-copy">Cámara de seguimiento</span><button type="button" data-action="close-settings">Volver a conducir</button></div><div class="fs-keys"><div class="fs-steering"><button class="fs-wheel" type="button" data-wheel aria-label="Volante táctil: arrastra hacia la izquierda o derecha"><svg viewBox="0 0 76 76" aria-hidden="true"><defs><linearGradient id="fs-wheel-col"><stop offset="0%" stop-color="#617b83"/><stop offset="46%" stop-color="#d1e1e3"/><stop offset="100%" stop-color="#374b52"/></linearGradient></defs><circle cx="38" cy="38" r="32" fill="none" stroke="url(#fs-wheel-col)" stroke-width="6.5"/><path d="M8 35h18m24 0h18m-30 14v22" stroke-width="6.5" stroke="#8aadb2" fill="none" stroke-linecap="round"/><circle cx="38" cy="38" r="13" fill="#203039" stroke="#a1babc" stroke-width="2"/><path d="M38 5v7" stroke="#f0a775" stroke-width="4" stroke-linecap="round"/></svg><span>Gira</span></button><span class="fs-arrows" hidden><button data-key="left" type="button" aria-label="Izquierda">←</button><button data-key="right" type="button" aria-label="Derecha">→</button></span></div><span class="fs-pedals"><button data-key="brake" type="button">Freno</button><button data-key="gas" type="button">Acelera</button></span></div>`}</div></div>${hero?'':`<div class="fs-footer">${garage?`<span role="status">Arrastra para girar en cualquier dirección. Pellizca o usa la rueda para acercar.</span><label>Pintura <input type="color" value="#109cad"></label><label class="fs-pick">Abrir modelo GLB<input type="file" accept=".glb,model/gltf-binary" aria-label="Abrir un modelo GLB local"></label>`:`<span>Arrastra el volante o cambia a flechas en Ajustes. En computadora: flechas o WASD. Mantén el freno después de parar para retroceder.</span>`}</div>`}`;
- const modelFactory=await preferredModel();
+ host.innerHTML=`<style>${stageCss}</style><div class="fs-viewport"><div class="fs-hud">${hero?`<div class="fs-hero-tools"><button data-action="reset" type="button" aria-label="Centrar vista 3D" title="Centrar vista 3D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11a10 10 0 1 1-3.1-7.2M22 3v8h-8"/></svg></button></div>`:garage?`<div class="fs-top"><div><span class="fs-eyebrow">Garaje digital</span><span class="fs-caption">MODELO ILUSTRATIVO</span></div><button data-action="reset" type="button">Centrar</button></div>`:`<div class="fs-top"><div class="fs-meter"><div><strong class="fs-speed">0</strong><span class="fs-unit">km/h</span><b class="fs-gear" title="Marcha">D</b></div><div class="fs-tach"><i></i></div><span class="fs-caption">PASEO POR LA COSTA · VUELTA 1</span><div class="fs-clock"><b data-timer aria-label="Tiempo de vuelta">00:00.00</b><span>Mejor <b data-best>—</b></span></div></div><div class="fs-tools"><button data-action="camera" type="button" aria-label="Cambiar cámara" title="Cambiar cámara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Cámara</span></button><button data-action="reset" type="button" aria-label="Volver a la salida" title="Volver a la salida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3m0 1h12l-2 4 2 4H5"/></svg><span>Salida</span></button><button data-action="settings" type="button" aria-expanded="false" aria-label="Ajustes de conducción" title="Ajustes de conducción"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M9 3v4m6 3v4m-6 3v4"/></svg><span>Ajustes</span></button></div></div><div class="fs-view" hidden>ASIENTO DEL CONDUCTOR</div><div class="fs-options" hidden><strong>Controles</strong><div class="fs-choice" role="group" aria-label="Dirección táctil"><button type="button" data-control="wheel" aria-pressed="true">Volante</button><button type="button" data-control="buttons" aria-pressed="false">Flechas</button></div><label><input type="checkbox" data-sound> Sonido del motor</label><label class="fs-cam-copy">Perspectiva<select data-view aria-label="Perspectiva de conducción"></select></label><button type="button" data-action="close-settings">Volver a conducir</button></div><div class="fs-keys"><div class="fs-steering"><button class="fs-wheel" type="button" data-wheel aria-label="Volante táctil: arrastra hacia la izquierda o derecha"><svg viewBox="0 0 76 76" aria-hidden="true"><defs><linearGradient id="fs-wheel-col"><stop offset="0%" stop-color="#617b83"/><stop offset="46%" stop-color="#d1e1e3"/><stop offset="100%" stop-color="#374b52"/></linearGradient></defs><circle cx="38" cy="38" r="32" fill="none" stroke="url(#fs-wheel-col)" stroke-width="6.5"/><path d="M8 35h18m24 0h18m-30 14v22" stroke-width="6.5" stroke="#8aadb2" fill="none" stroke-linecap="round"/><circle cx="38" cy="38" r="13" fill="#203039" stroke="#a1babc" stroke-width="2"/><path d="M38 5v7" stroke="#f0a775" stroke-width="4" stroke-linecap="round"/></svg><span>Gira</span></button><span class="fs-arrows" hidden><button data-key="left" type="button" aria-label="Izquierda">←</button><button data-key="right" type="button" aria-label="Derecha">→</button></span></div><span class="fs-pedals"><button data-key="brake" type="button">Freno</button><button data-key="gas" type="button">Acelera</button></span></div>`}</div></div>${hero?'':`<div class="fs-footer">${garage?`<span role="status">Arrastra para girar en cualquier dirección. Pellizca o usa la rueda para acercar.</span><label>Pintura <input type="color" value="#109cad"></label><label class="fs-pick">Abrir modelo GLB<input type="file" accept=".glb,model/gltf-binary" aria-label="Abrir un modelo GLB local"></label>`:`<span>Arrastra el volante o cambia a flechas en Ajustes. En computadora: flechas o WASD. C cambia la cámara. Mantén el freno después de parar para retroceder.</span>`}</div>`}`;
+ const [modelFactory,interiorFactory]=await Promise.all([preferredModel(),garage?null:import('./festiva-interior.mjs').then(m=>m.buildFestivaInterior).catch(()=>null)]);
  root.append(host);
  let renderer;try{ renderer=new T.WebGLRenderer({antialias:garage||devicePixelRatio<=1,powerPreference:'low-power',alpha:hero}); }
  catch {host.remove();throw new Error('Este navegador no pudo abrir WebGL. Prueba con Safari o Chrome con aceleración gráfica.');}
@@ -278,6 +291,10 @@ export async function mountStage(root,mode){
  const sun=new T.DirectionalLight(garage?0xe1faff:0xffe1b0,garage?3:2.2);sun.position.set(-12,18,-13);scene.add(sun);
  let auto,isNewModel=false;try{auto=modelFactory?.();isNewModel=Boolean(auto);}catch{}if(!auto)auto=car();scene.add(auto.group);
  if(isNewModel&&garage&&!hero) $(host,'.fs-caption').textContent='RECONSTRUCCIÓN 3D';
+ let cockpit=null;
+ if(typeof interiorFactory==='function'){
+  try{const c=interiorFactory();if(c?.group?.isObject3D){cockpit=c;cockpit.group.visible=false;scene.add(cockpit.group);}}catch{}
+ }
  let frame=0, closed=false, dirty=true, controls, loaded, texture, last=0, stopAudio, visibleObserver;
  const resize=new ResizeObserver(()=>{const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);controls?.handleResize();dirty=true;});
  resize.observe(viewport);
@@ -340,7 +357,7 @@ export async function mountStage(root,mode){
   const route=curve(), world=details(scene,route);texture=world.noise;
   const keys=new Set(), held=new Map(), buttons=[...host.querySelectorAll('[data-key]')], speed=$(host,'.fs-speed'), info=$(host,'.fs-caption');
 
-  const wheel=$(host,'[data-wheel]'), arrowZone=$(host,'.fs-arrows'), opts=$(host,'.fs-options'), optsButton=$(host,'[data-action=settings]'), optsClose=$(host,'[data-action=close-settings]'), gauge=$(host,'.fs-tach i'), gear=$(host,'.fs-gear'), camCopy=$(host,'.fs-cam-copy'), soundCheck=$(host,'[data-sound]');
+  const wheel=$(host,'[data-wheel]'), arrowZone=$(host,'.fs-arrows'), opts=$(host,'.fs-options'), optsButton=$(host,'[data-action=settings]'), optsClose=$(host,'[data-action=close-settings]'), gauge=$(host,'.fs-tach i'), gear=$(host,'.fs-gear'), cameraSelect=$(host,'[data-view]'), viewTag=$(host,'.fs-view'), soundCheck=$(host,'[data-sound]');
   let wheelInput=0, wheelPointer=null, wheelOrigin=0, audio=null, muted=true;
   const settleWheel=()=>{wheelInput=0;wheelPointer=null};
   function showOpts(show){
@@ -395,16 +412,34 @@ export async function mountStage(root,mode){
   const map=new Map([['ArrowUp','gas'],['w','gas'],['W','gas'],['ArrowDown','brake'],['s','brake'],['S','brake'],['ArrowLeft','left'],['a','left'],['A','left'],['ArrowRight','right'],['d','right'],['D','right']]);
   const isDown=k=>keys.has(k)||[...held.values()].includes(k);
   const near=(p)=>{let near=Infinity,i=0;for(let j=0;j<world.roadPts.length;j++){const d=p.distanceToSquared(world.roadPts[j]);if(d<near){near=d;i=j}}return [Math.sqrt(near),i];};
-  let yaw=0, kph=0, steering=0, lap=1, count=0, prevRadio=0, display=0, camMode=0;
-  const views=['Cámara de seguimiento','Cámara elevada','Cámara de techo'];
+  let yaw=0, kph=0, steering=0, lap=1, nextGate=0, lapStart=0, bestLap=Infinity, prevRadio=0, display=0, camMode=0, snapCamera=true;
+  const chronometer=$(host,'[data-timer]'), bestText=$(host,'[data-best]');
+  const formatLap=ms=>{
+   const n=Math.max(0,Math.floor(ms/10)), clock=k=>String(k).padStart(2,'0');
+   return clock(Math.floor(n/6000))+':'+clock(Math.floor(n/100)%60)+'.'+clock(n%100);
+  };
+  try{const saved=Number(localStorage.getItem('festiva-best-lap-v1'));if(saved>0&&saved<3_600_000)bestLap=saved;}catch{}
+  if(Number.isFinite(bestLap))bestText.textContent=formatLap(bestLap);
+  const views=['Cámara de seguimiento','Cámara elevada','Cámara de capó'];
+  if(cockpit)views.push('Interior · conductor');
+  const cameraControl=$(host,'[data-action=camera]');
+  for(const [index,label] of views.entries()) cameraSelect.add(new Option(label,index));
+  const setCamera=index=>{
+   camMode=(Number(index)+views.length)%views.length;
+   cameraSelect.value=String(camMode); cameraControl.title=views[camMode];
+   viewTag.hidden=camMode!==3; host.dataset.camera=['follow','high','hood','interior'][camMode]; snapCamera=true;
+  };
+  setCamera(options.camera==='interior'&&cockpit?3:0);
   const pos=auto.group.position, old=v(0,0,0), aim=v(0,0,0), target=v(0,0,0), chase=v(0,0,0);
   function reset(){
-   pos.copy(route.getPointAt(.038));const t=route.getTangentAt(.038);yaw=Math.atan2(-t.x,-t.z);kph=0;steering=0;lap=1;count=0;
-   prevRadio=near(pos)[1];camera.position.copy(pos).add(v(Math.sin(yaw)*6,3.1,Math.cos(yaw)*6));speed.textContent='0';info.textContent='PASEO POR LA COSTA · VUELTA 1';
+   pos.copy(route.getPointAt(.038));const t=route.getTangentAt(.038);yaw=Math.atan2(-t.x,-t.z);kph=0;steering=0;lap=1;nextGate=0;lapStart=0;chronometer.textContent=formatLap(0);
+   prevRadio=near(pos)[1];snapCamera=true;camera.position.copy(pos).add(v(Math.sin(yaw)*6,3.1,Math.cos(yaw)*6));speed.textContent='0';info.textContent='PASEO POR LA COSTA · VUELTA 1';
   }
   reset();
   on($(host,'[data-action=reset]'),'click',reset);
-  on($(host,'[data-action=camera]'),'click',()=>{camMode=(camMode+1)%3;camCopy.textContent=views[camMode];$(host,'[data-action=camera]').title=views[camMode];dirty=true;});
+  on(cameraControl,'click',()=>setCamera(camMode+1));
+  on(cameraSelect,'change',()=>setCamera(cameraSelect.value));
+  on(window,'keydown',e=>{if(e.key.toLowerCase()==='c'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&opts.hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))setCamera(camMode+1);});
   on(window,'keydown',e=>{if(!opts.hidden||!map.has(e.key)||e.altKey||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;e.preventDefault();keys.add(map.get(e.key));});
   on(window,'keyup',e=>{keys.delete(map.get(e.key));});
   const clear=()=>{keys.clear();held.clear();releaseWheel();buttons.forEach(b=>b.classList.remove('fs-held'))};
@@ -438,19 +473,41 @@ export async function mountStage(root,mode){
    auto.group.rotation.set(Math.sin(t*.009)*(offroad?Math.min(Math.abs(kph)*.0005,.032):.001),yaw,-steering*Math.min(Math.abs(kph)*.00065,.07),'YXZ');
    auto.wheels.forEach(w=>{w.roll.rotation.x-=mps*dt/.295;if(w.front)w.steer.rotation.y=steering*.43;});
    rubberSmoke.position.x=pos.x;rubberSmoke.position.z=pos.z;rubberSmoke.rotation.z=-yaw;
-   const moved=section-prevRadio,wrapped=moved>STEP*.5?moved-STEP:moved<-STEP*.5?moved+STEP:moved;
-   if(!offroad&&kph>0&&Math.abs(wrapped)<9)count=Math.max(0,count+wrapped);
-   if(!offroad&&kph>0&&prevRadio<16&&section>=16&&section<24&&count>STEP*.85){lap++;count=0;info.textContent='PASEO POR LA COSTA · VUELTA '+lap;}
-   prevRadio=section;
-   const d=camMode===0?7.05+kph*.017:camMode===1?11:1.1, h=camMode===0?3.25:camMode===1?5.8:1.59;
-   const desired=chase.set(pos.x+Math.sin(yaw)*d,h,pos.z+Math.cos(yaw)*d);
-   camera.position.lerp(desired,1-Math.pow(.00022,dt));
-   target.set(pos.x-Math.sin(yaw)*3.5,camMode===2?1.13:.93,pos.z-Math.cos(yaw)*3.5);
-   aim.lerp(target,1-Math.pow(.00018,dt));camera.lookAt(aim);
-   const fov=(camMode===2?69:59)+clamp(kph,0,112)*.095;
-   camera.fov=lerp(camera.fov,fov,.09);camera.updateProjectionMatrix();
+   if(!lapStart&&Math.abs(kph)>=1)lapStart=t;
+   const checkpoint=advanceLapGate(nextGate,prevRadio,section,kph>0,!offroad);
+   nextGate=checkpoint.next;prevRadio=section;
+   if(checkpoint.complete&&lapStart){
+    const elapsed=t-lapStart;
+    if(elapsed<bestLap){bestLap=elapsed;bestText.textContent=formatLap(elapsed);try{localStorage.setItem('festiva-best-lap-v1',String(Math.round(elapsed)));}catch{}}
+    lapStart=t;lap++;info.textContent='PASEO POR LA COSTA · VUELTA '+lap;
+   }
+   const inCabin=camMode===3&&cockpit;
+   auto.group.visible=!inCabin;
+   if(cockpit)cockpit.group.visible=Boolean(inCabin);
+   let fov;
+   if(inCabin){
+    cockpit.group.position.copy(pos);cockpit.group.quaternion.copy(auto.group.quaternion);
+    cockpit.update?.({speed:kph,steering,gear:kph<-.5?'R':'D'});
+    // Camera and instruments share the chassis transform, so the dashboard stays pinned.
+    const seat=cockpit.eye || {x:-.42,y:1.225,z:.28};
+    camera.position.set(seat.x,seat.y,seat.z).applyQuaternion(cockpit.group.quaternion).add(pos);
+    target.set(seat.x+.025,seat.y-.55,seat.z-9).applyQuaternion(cockpit.group.quaternion).add(pos);
+    camera.up.set(0,1,0).applyQuaternion(cockpit.group.quaternion);
+    camera.lookAt(target);camera.near=.026;
+    fov=(camera.aspect<.9?77:67)+Math.max(0,kph)*.026;
+   }else{
+    const d=camMode===0?7.05+kph*.017:camMode===1?11:-.78, h=camMode===0?3.25:camMode===1?5.8:1.26;
+    const desired=chase.set(pos.x+Math.sin(yaw)*d,h,pos.z+Math.cos(yaw)*d);
+    target.set(pos.x-Math.sin(yaw)*3.5,camMode===2?1.06:.93,pos.z-Math.cos(yaw)*3.5);
+    camera.up.set(0,1,0);camera.near=.05;
+    if(snapCamera){camera.position.copy(desired);aim.copy(target);}
+    else{camera.position.lerp(desired,1-Math.pow(.00022,dt));aim.lerp(target,1-Math.pow(.00018,dt));}
+    camera.lookAt(aim);
+    fov=(camMode===2?69:59)+clamp(kph,0,112)*.095;
+   }
+   camera.fov=snapCamera?fov:lerp(camera.fov,fov,.09);snapCamera=false;camera.updateProjectionMatrix();
    if(t-display>95){
-    speed.textContent=String(Math.round(Math.abs(kph)));gauge.style.transform='scaleX('+Math.min(1,Math.abs(kph)/112)+')';gear.textContent=kph<-.5?'R':'D';display=t;
+    speed.textContent=String(Math.round(Math.abs(kph)));chronometer.textContent=formatLap(lapStart?t-lapStart:0);gauge.style.transform='scaleX('+Math.min(1,Math.abs(kph)/112)+')';gear.textContent=kph<-.5?'R':'D';display=t;
     if(audio&&!muted){const a=audio,at=a.ctx.currentTime,rpm=44+Math.abs(kph)*.54+(gas?4:0);a.pulse.frequency.setTargetAtTime(rpm,at,.08);a.hum.frequency.setTargetAtTime(rpm*.5,at,.08);a.low.frequency.setTargetAtTime(130+Math.abs(kph)*2.7,at,.1);a.level.gain.setTargetAtTime(gas?.10:.034,at,.11);}
    }
    renderer.render(scene,camera);

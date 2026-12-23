@@ -33,18 +33,48 @@ body{background:radial-gradient(ellipse at 50% 10%,#17272b 0%,var(--bg) 48rem);-
 .history-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.history-summary .card{margin:0}.strip{background:#19272a;border-color:#3a5053;border-radius:13px}.strip summary{cursor:pointer;font-weight:740}
 @media(max-width:740px){:root{--page:calc(100% - 27px)}.top{min-height:51px}.nav .wrap{gap:3px}.nav a{padding:0 9px;min-height:42px;font-size:.8rem}.hero .wrap{grid-template-columns:1fr;gap:16px;padding:24px 0 19px}.hero-visual{grid-row:2;border-radius:13px}.hero-visual>div:first-child{min-height:231px}.hero h1{margin:8px 0 9px;font-size:clamp(3.1rem,13vw,5.35rem)}.hero .intro{margin:7px 0 13px}.hero-info{padding:8px 11px}.hero .btn{min-height:45px;padding:8px 12px}.nav a{flex:1}.screen{min-height:200px}}
 </style>
+<link rel="stylesheet" href="./taller.css?v=11">
 </head><body>
 <header class="banner"><div class="wrap top"><a href="#inicio" class="wordmark">Mi <span>Festiva</span></a><span class="micro place">Maracaibo, Vzla.</span></div></header>
-<nav class="nav" aria-label="Secciones"><div class="wrap"><a href="#inicio">Inicio</a><a href="#historial">Historial</a><a href="#ficha">Ficha</a><a href="#garaje">Garaje</a><a href="#simulador">Conducir</a></div></nav>
+<nav class="nav" aria-label="Secciones"><div class="wrap"><a href="#inicio">Inicio</a><a href="#historial">Historial</a><a href="#ficha">Ficha</a><a href="#garaje">Garaje</a><a href="#simulador">Conducir</a><a href="#revision">Revisión</a></div></nav>
 <main>
-<section id="inicio" aria-labelledby="home-title"><div class="hero"><div class="wrap"><div class="hero-content"><p class="micro">Ford Festiva · Turquesa · Automático</p><h1 id="home-title">Mi Festiva</h1><p class="intro">El turquesa de Maracaibo. Su historia, su cuidado y una vuelta al volante.</p><div class="actions"><a href="#historial" class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.65-6.36L3 8m0-5v5h5m4 0v5l3 2"/></svg> Ver historial</a><a href="#simulador" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.7 9h16.6M12 14v7"/></svg> Conducir</a></div></div><div class="hero-visual"><div id="hero-stage" aria-label="Ford Festiva turquesa interactivo"><span>Cargando el Festiva…</span></div><div class="hero-info"><strong>Vista interactiva</strong><span>Arrastra para girar · Pellizca para acercar</span></div></div></div></div>
-<div class="wrap screen"><div class="headline"><div><p class="micro kicker">Bitácora</p><h2>Bitácora del garaje</h2></div><a class="btn form-link" target="_blank" rel="noopener">Registrar trabajo ↗</a></div><div class="cards"><div class="card"><p class="micro">Último trabajo registrado</p><b id="home-work">Sin registro cargado</b></div><div class="card"><p class="micro">Odómetro más reciente</p><b id="home-odo">Por confirmar</b></div><div class="card"><p class="micro">Desde</p><b>Diciembre de 2023</b></div></div><div class="actions"><a href="#garaje" class="btn">Explorar el garaje</a><a href="#simulador" class="btn">Entrar al circuito</a></div></div></section>
+<section id="inicio" aria-labelledby="home-title"><div class="hero"><div class="wrap"><div class="hero-content"><p class="micro">Ford Festiva · Turquesa · Automático</p><h1 id="home-title">Mi Festiva</h1><p class="intro">El turquesa de Maracaibo. Su historia, su cuidado y una vuelta al volante.</p><div class="actions"><a href="#historial" class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.65-6.36L3 8m0-5v5h5m4 0v5l3 2"/></svg> Ver historial</a><a href="#simulador" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.7 9h16.6M12 14v7"/></svg> Conducir</a></div></div><div class="hero-visual"><div id="hero-stage" aria-label="Ford Festiva turquesa interactivo"><span>Cargando el Festiva…</span></div><div class="hero-info"><strong class="holo-chip">Vista interactiva</strong><span>Arrastra para girar · Pellizca para acercar</span></div></div></div></div>
+<div class="wrap screen"><div class="headline"><div><p class="micro kicker">En el garaje</p><h2>¿Qué hacemos hoy?</h2></div></div>
+<div class="home-tools">
+<a class="home-tool" href="#revision"><span class="micro tool-mark">01 / Revisar</span><h3>Checklist del Festiva</h3><p><strong id="home-check-count">0</strong> marcados <span id="home-check-alert"></span></p></a>
+<a class="home-tool" href="#historial"><span class="micro tool-mark">02 / Registrar</span><h3>Bitácora de taller</h3><p><strong id="home-log-count">0</strong> trabajos guardados en este navegador.</p></a>
+<a class="home-tool" href="#simulador?cam=interior"><span class="micro tool-mark">03 / Explorar</span><h3>Ver desde el asiento del conductor</h3><p>Explora la cabina y toma el volante.</p></a>
+</div><div class="home-row"><a class="btn" href="#garaje">Girar el carro</a><a class="btn" href="#ficha">Ver datos del carro</a></div>
+<div class="cards" aria-label="Información verificada de la bitácora"><div class="card"><p class="micro">Último trabajo local</p><b id="home-recent">Sin trabajos locales</b><b id="home-work" hidden>Sin registro cargado</b></div><div class="card"><p class="micro">Lectura local más reciente</p><b id="home-local-odo">Por confirmar</b><b id="home-odo" hidden>Por confirmar</b></div><div class="card"><p class="micro">Desde</p><b>Diciembre de 2023</b></div></div></div></section>
 <section id="historial" class="wrap screen" aria-labelledby="history-title" hidden><div class="headline"><div><p class="micro kicker">Bitácora de taller</p><h2 id="history-title">Historial</h2><p class="muted">Servicios, reparaciones, kilometraje y comprobantes.</p></div><a class="btn primary form-link" target="_blank" rel="noopener">Registrar trabajo ↗</a></div>
-<div class="history-summary"><div class="card"><p class="micro">Primer registro</p><b>Diciembre de 2023</b></div><div class="card"><p class="micro">Servicios visibles</p><b id="history-count">0</b></div></div><div class="filters" id="filters" hidden><label class="sr" for="filter">Buscar en la bitácora</label><input id="filter" type="search" placeholder="Buscar en la bitácora"><label class="sr" for="type">Filtrar por tipo</label><select id="type"><option value="">Todos los tipos</option></select></div><div id="entries"></div><div id="next" class="strip" hidden></div><div id="costs" class="strip" hidden></div>
+<section class="journal-panel" aria-labelledby="journal-title"><h3 id="journal-title">Trabajos guardados en este navegador</h3><p class="muted">Agrega y consulta trabajos aquí mismo. No se envían a Google Sheets ni se comparten con otros dispositivos. Descarga un respaldo antes de borrar los datos del navegador.</p>
+<div class="actions"><button class="btn primary" id="journal-start" aria-expanded="false" aria-controls="journal-form" type="button">Agregar trabajo</button><button class="btn" data-journal-backup type="button">Descargar respaldo</button></div>
+<p id="journal-status" class="journal-status" role="status"></p>
+<form id="journal-form" hidden><h3 id="journal-form-title">Nuevo trabajo</h3><div class="journal-grid">
+<label class="span">¿Qué se hizo? <input name="work" required maxlength="220" placeholder="Ej. Cambio de aceite y filtro"></label>
+<label>Fecha exacta o aproximada <input name="date" required maxlength="45" placeholder="AAAA-MM-DD, mes o año"></label>
+<label>Tipo <select name="type" required></select></label>
+<label class="span">Sistema <select name="system" required></select></label>
+<label>Odómetro <input name="odo" type="number" min="0" max="9999999" step="any" inputmode="decimal"></label>
+<label>Unidad <select name="unit"><option>km</option><option>mi</option></select></label>
+<label>Costo <input name="cost" type="number" min="0" max="99999999" step="any" inputmode="decimal"></label>
+<label>Moneda <select name="currency"><option>USD</option><option>VES</option></select></label>
+<label class="span">Notas <textarea name="notes" maxlength="600" placeholder="Taller, repuestos o cosas por verificar"></textarea></label>
+</div><div class="actions"><button class="btn primary" type="submit">Guardar trabajo</button><button class="btn" id="journal-cancel" type="button">Cancelar</button></div></form>
+<label class="sr" for="journal-search">Buscar trabajos locales</label><input id="journal-search" class="journal-search" type="search" placeholder="Buscar trabajos locales">
+<div id="journal-records"></div><details><summary>Restaurar desde un respaldo</summary><label for="journal-restore">Selecciona el archivo JSON de Mi Festiva: </label><input id="journal-restore" type="file" accept=".json,application/json"></details></section>
+<h3>Archivo de referencia</h3><div class="history-summary"><div class="card"><p class="micro">Primer registro</p><b>Diciembre de 2023</b></div><div class="card"><p class="micro">Servicios visibles</p><b id="history-count">0</b></div></div><div class="filters" id="filters" hidden><label class="sr" for="filter">Buscar en la bitácora</label><input id="filter" type="search" placeholder="Buscar en la bitácora"><label class="sr" for="type">Filtrar por tipo</label><select id="type"><option value="">Todos los tipos</option></select></div><div id="entries"></div><div id="next" class="strip" hidden></div><div id="costs" class="strip" hidden></div>
 <aside class="strip"><h3>Bitácora privada</h3><p class="muted">Abre Google Sheets para ver o editar tus registros y comprobantes con tu cuenta de Google.</p><div class="actions"><a class="btn" id="open-sheet" target="_blank" rel="noopener">Abrir bitácora privada ↗</a></div><details class="section-gap"><summary>Abrir una copia local (opcional)</summary><p class="muted tiny">Si ya tienes un CSV de tu hoja, puedes abrirlo aquí sin subirlo. No se guarda al cerrar.</p><div class="actions"><button class="btn" id="import-btn">Abrir un CSV</button><button class="btn" id="forget" hidden>Quitar archivo de la pantalla</button><input hidden type="file" id="import-file" accept=".csv,text/csv" multiple></div><p class="message" id="import-message" role="status"></p></details></aside></section>
+<section id="revision" class="wrap screen" aria-labelledby="inspection-title" hidden>
+<div class="headline"><div><p class="micro kicker">Ficha de inspección</p><h2 id="inspection-title">Checklist del Festiva</h2><p class="muted">Para tu Festiva automático de cinco puertas. Empieza por frenos y cauchos; los elementos marcados «Taller» son para confirmar con el mecánico.</p></div><button class="btn" data-journal-backup type="button">Descargar respaldo</button></div>
+<div class="cards"><div class="card"><p class="micro">Marcados</p><b id="check-count">0</b></div><div class="card"><p class="micro">Requieren atención</p><b id="check-flags">0</b></div></div>
+<div class="check-top"><progress id="check-meter" value="0" aria-label="Avance del checklist"></progress><p class="tiny muted" role="status" id="check-status">Guardado solo en este navegador. «Sin novedad» no certifica seguridad.</p></div>
+<div id="check-groups"></div>
+<p class="check-warning">Si los frenos no responden bien, hay olor fuerte a combustible o el motor se recalienta, no sigas conduciendo y pide asistencia.</p>
+<aside class="strip site-refs"><h3>La versión exacta importa</h3><p class="muted">El <a href="https://xr793.com/wp-content/uploads/2019/03/1993-Ford-Festiva.pdf#page=5" target="_blank" rel="noopener">folleto Ford de 1993</a> sirve de referencia de época, no confirma el motor ni la caja instalada en tu carro en Venezuela. Confirma ambos con el taller antes de elegir fluido, repuestos o intervalos de servicio.</p></aside></section>
 <section id="ficha" class="wrap screen" aria-labelledby="spec-title" hidden><div class="headline"><div><p class="micro kicker">Datos del vehículo</p><h2 id="spec-title">La ficha del 93</h2></div></div><div class="cards"><div class="card"><p class="micro">Marca y modelo</p><b>Ford Festiva</b></div><div class="card"><p class="micro">Año</p><b>1993</b></div><div class="card"><p class="micro">Transmisión</p><b>Automática</b></div><div class="card"><p class="micro">Color</p><b>Turquesa</b></div><div class="card"><p class="micro">Adquirido</p><b>Diciembre de 2023</b></div><div class="card"><p class="micro">Odómetro</p><b id="spec-odo">Por confirmar</b></div><div class="card"><p class="micro">Motor / cilindrada</p><b>Por confirmar</b></div></div><p class="muted tiny">Sin placa, VIN ni documentos personales en la web pública.</p></section>
-<section id="garaje" class="wrap screen" aria-labelledby="garage-title" hidden><div class="headline"><div><p class="micro kicker">Taller visual</p><h2 id="garage-title">Garaje</h2></div></div><div id="garage-stage" class="stage"></div><aside class="strip"><h3>Tus fotos del Festiva</h3><p class="muted">Selecciona tus fotos reales para verlas aquí. Se abren solo en esta pestaña; no se publican ni se suben al sitio.</p><input id="photo-files" type="file" accept="image/*" multiple aria-label="Abrir fotos privadas"><div class="photos" id="photos"></div></aside></section>
-<section id="simulador" class="wrap screen" aria-labelledby="drive-title" hidden><div class="headline"><div><p class="micro kicker">Pista de pruebas</p><h2 id="drive-title">Una vuelta</h2><p class="muted">Conducción arcade en un circuito cerrado. No simula las prestaciones mecánicas del Festiva real.</p></div></div><div id="drive-stage" class="stage"></div></section>
+<section id="garaje" class="wrap screen" aria-labelledby="garage-title" hidden><div class="headline"><div><p class="micro kicker holo-chip">Taller visual</p><h2 id="garage-title" class="holo-word">Garaje</h2></div></div><div id="garage-stage" class="stage"></div><aside class="strip"><h3>Tus fotos del Festiva</h3><p class="muted">Selecciona tus fotos reales para verlas aquí. Se abren solo en esta pestaña; no se publican ni se suben al sitio.</p><input id="photo-files" type="file" accept="image/*" multiple aria-label="Abrir fotos privadas"><div class="photos" id="photos"></div></aside></section>
+<section id="simulador" class="wrap screen" aria-labelledby="drive-title" hidden><div class="headline"><div><p class="micro kicker holo-chip">Pista de pruebas</p><h2 id="drive-title" class="holo-word">Una vuelta</h2><p class="muted">Conducción arcade en un circuito cerrado. No simula las prestaciones mecánicas del Festiva real.</p></div></div><div id="drive-stage" class="stage"></div></section>
 </main>
 <footer class="foot"><div class="wrap"><p>Mi Festiva · Hecho para disfrutarlo y llevarlo al día.</p></div></footer>
 <script>
@@ -61,13 +91,15 @@ function sheetFromHash(){
 }
 let approvedSheet=sheetFromHash();
 by('open-sheet').href=approvedSheet||sheetsSearch;
-const pages=['inicio','historial','ficha','garaje','simulador'];
-let active='', generation=0, cleanup=null;
+const pages=['inicio','historial','ficha','garaje','simulador','revision'];
+let active='', activeCamera='', generation=0, cleanup=null;
 async function route(){
  const slug=location.hash.slice(1).split('?')[0];
  const next=pages.includes(slug)?slug:'inicio';
  const supplied=sheetFromHash();if(supplied){approvedSheet=supplied;by('open-sheet').href=approvedSheet;}
- if(active===next)return;
+ const camera=next==='simulador'&&new URLSearchParams(location.hash.split('?')[1]||'').get('cam')==='interior'?'interior':'';
+ if(active===next&&camera===activeCamera)return;
+ activeCamera=camera;
  generation++;const g=generation;
  if(cleanup){cleanup();cleanup=null;}
  if(active==='inicio')by('hero-stage').replaceChildren();
@@ -80,10 +112,10 @@ async function route(){
  const mount=by(next==='inicio'?'hero-stage':next==='garaje'?'garage-stage':'drive-stage');
  mount.textContent='Cargando la vista 3D…';
  try{
-   const stage=await import('./drive.mjs?v=9');
+   const stage=await import('./drive.mjs?v=10');
    if(g!==generation)return;
    mount.replaceChildren();mount.classList.remove('notice');
-   const release=await stage.mountStage(mount,next==='inicio'?'hero':next==='garaje'?'garage':'drive');
+   const release=await stage.mountStage(mount,next==='inicio'?'hero':next==='garaje'?'garage':'drive',{camera});
    if(g!==generation){if(typeof release==='function')release();return;}cleanup=typeof release==='function'?release:null;
  }catch(e){if(g===generation){mount.textContent='No se pudo abrir el 3D en este navegador. El historial, la ficha y las fotos locales siguen disponibles.';mount.classList.add('notice');}}
 }
@@ -196,4 +228,4 @@ by('photo-files').onchange=e=>{
  if(!urls.length&&e.target.files.length)wall.append(node('p','Prueba con una copia JPG, PNG o WebP.','notice'));
 };
 })();
-</script></body></html>
+</script><script type="module" src="./bitacora.mjs?v=10"></script></body></html>
