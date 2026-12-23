@@ -23,4 +23,9 @@ const plan=convert(parseCSV('descripcion,estado,fecha_objetivo,kilometraje_objet
 assert.equal(plan.length,1);assert.equal(plan[0].nextKm,'100');
 assert(!html.includes('1MamKSMrx'));
 assert(!html.includes('IMG_1970'));
+assert.equal((html.match(/id="hero-stage"/g)||[]).length,1);
+assert.match(html, /Vista interactiva/);
+assert.match(html, /Servicios visibles/);
+assert.match(html, /Bitácora privada/);
+assert.doesNotMatch(html, /content:"93"(?![^}]*display:none)/);
 console.log('OK: sintaxis; CSV Historial/Formulario/Pendientes; fichas; fecha; privacidad de correo y enlaces.');
