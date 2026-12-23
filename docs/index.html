@@ -1,258 +1,174 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10191d">
-<meta name="referrer" content="no-referrer">
-<title>Mi Festiva</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121916"><meta name="referrer" content="no-referrer">
+<title>Mi Festiva · Bitácora de un 93</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
-:root{color-scheme:dark;--bg:#0c1518;--panel:#142429;--line:#38535a;--text:#eef8f6;--muted:#bfcece;--mint:#9cf4dc;--amber:#ffd8a0;--btn:#1d343a;--radius:19px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#194142,var(--bg) 54%);color:var(--text);font:16px/1.46 system-ui,sans-serif}button,a,input{font:inherit}a{color:var(--mint)}button{cursor:pointer}button[disabled]{opacity:.45;cursor:default}[hidden]{display:none!important}
-.wrap{width:min(100% - 30px,800px);margin-inline:auto}.mast{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid #3c585e}.mast a{text-decoration:none;color:var(--text);display:flex;align-items:center;gap:10px;font-size:.91rem;font-weight:780;letter-spacing:.07em}.brand{display:grid;place-items:center;background:#224746;border:1px solid #4e8b80;border-radius:12px;width:40px;height:40px;color:var(--mint);font-weight:900}.mast small{color:var(--muted)}main{padding-block:17px 24px}.hero,.pane{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,4vw,29px);background:#142429}.hero{display:grid;gap:12px;grid-template-columns:1fr 1fr;align-items:center;background:radial-gradient(ellipse at 70% 60%,#245758,#142429 70%)}h1,h2,p{margin:0 0 .55em}h1{font-size:clamp(2.9rem,9vw,5.3rem);line-height:.91;letter-spacing:-.085em;margin:.12em 0 .26em}h2{font-size:clamp(1.45rem,5vw,2rem);letter-spacing:-.04em}.eyebrow{font:750 .74rem/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--mint)}.muted{color:var(--muted)}.hero svg{width:100%;height:auto;max-height:283px;filter:drop-shadow(0 15px 13px #0009)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.actions .main-cta{grid-column:1/-1}.button{min-height:52px;padding:.6rem .9rem;display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid #4a676e;border-radius:13px;color:var(--text);background:var(--btn);font-weight:720;text-decoration:none;touch-action:manipulation}.primary{background:var(--mint);color:#112725;border-color:transparent}.button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffda9d;outline-offset:3px}.back{display:inline-flex;align-items:center;min-height:48px;margin:0 0 5px;text-decoration:none;font-weight:730}.helper{font-size:.83rem;margin:11px 2px;color:var(--muted)}.pane{padding:clamp(13px,3vw,24px)}.pane small{color:var(--muted)}.model{display:block;width:100%;height:auto;border-radius:13px;border:1px solid var(--line);background:radial-gradient(ellipse at center,#385e62,#0e1b20 72%);touch-action:pan-y}.model-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}.model-tools input[type=range]{min-width:100px;max-width:42vw;accent-color:var(--mint)}.model-tools input[type=color]{border:1px solid #668287;border-radius:10px;background:#152529;width:56px;height:46px;padding:4px;vertical-align:middle}.model-tools label{color:var(--muted);font-weight:690}.screen{position:relative;border:1px solid #4b696e;border-radius:13px;overflow:hidden;background:#192d3c}.road{width:100%;height:auto;display:block;aspect-ratio:9/5}.hud{position:absolute;inset:8px 8px auto;display:flex;justify-content:space-between;gap:5px;pointer-events:none}.hud span{background:#0b1721eb;border:1px solid #67919a91;border-radius:8px;padding:.2rem .5rem;font:760 .78rem/1.5 ui-monospace,monospace}.control-hint{min-height:1.45em;font-size:.82rem;margin:8px 0 6px;color:var(--muted)}.controls{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px}.controls button{min-height:55px;padding:.3rem .22rem;border-radius:12px;max-width:100%;min-width:0;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.controls .steer strong{margin-right:.17rem}.after-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:9px}.after-controls .button{min-height:44px;font-size:.87rem}.progress-line{display:flex;align-items:center;gap:7px;flex:1 1 135px;min-width:120px}.progress-line progress{flex:1;width:100%;accent-color:var(--mint)}#lapBest{font:.76rem ui-monospace,monospace;white-space:nowrap}
-@media(max-width:530px){.wrap{width:min(100% - 22px,800px)}.hero{grid-template-columns:1fr;gap:0}.hero svg{max-height:180px}.hero h1{font-size:clamp(2.8rem,13vw,4.55rem)}.actions a{min-height:54px}.mast{padding:11px 0}#game .back{min-height:38px;margin-bottom:2px}#game h2{margin-bottom:.26em}.hud span{font-size:.72rem}.pane{padding:11px}.controls button{font-size:.88rem}.desktop-only{display:none}}
-@media(pointer:coarse){.desktop-only{display:none}.controls button{min-height:60px}}@media(max-height:540px) and (orientation:landscape){main{padding-block:6px}.mast{padding:4px 0}.mast .brand{height:30px;width:32px}#game .road{max-height:40vh;object-fit:contain}#game .control-hint{margin-block:3px}.controls button{min-height:44px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+:root{color-scheme:dark;--bg:#121916;--surface:#19221e;--line:#37443c;--ink:#f2efe4;--soft:#bdc8bd;--mint:#a6e0d2;--ivory:#e8e4d6;--dim:#2a3830;--page:min(1120px,100% - 36px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,-apple-system,sans-serif}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default}a,button,select,input{touch-action:manipulation}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f4bc7b;outline-offset:4px}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.02}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em}h2{font-size:clamp(2.7rem,8vw,5rem)}h3{font-size:1.17rem;letter-spacing:-.02em}.wrap{width:var(--page);margin-inline:auto}.muted{color:var(--soft)}.micro{font:700 .72rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}.banner{background:#101612;border-bottom:1px solid var(--line)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:73px}.wordmark{text-decoration:none;font-weight:800;letter-spacing:-.04em;font-size:1.28rem;white-space:nowrap}.wordmark span{color:var(--mint);font-family:Georgia,serif;font-style:italic}.place{color:var(--soft);font-size:.74rem}.hero{border-bottom:1px solid var(--line);position:relative;isolation:isolate;overflow:hidden}.hero::after{z-index:-1;content:"93";position:absolute;right:clamp(-16px,8vw,100px);top:50%;translate:0 -52%;line-height:.8;font:italic clamp(180px,38vw,560px)/.7 Georgia,serif;color:#243c34;letter-spacing:-.12em;pointer-events:none}.hero-content{padding:clamp(36px,10vw,105px) 0 clamp(40px,8vw,83px);max-width:750px}.hero .micro{color:var(--mint)}.hero h1{font-size:clamp(4.6rem,16vw,11rem);margin:.05em 0 .1em;line-height:.87}.hero .intro{max-width:28ch;color:var(--ivory);font-size:clamp(1rem,3vw,1.27rem);margin:16px 0 25px}.actions{display:flex;flex-wrap:wrap;gap:9px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;min-height:46px;padding:10px 15px;border:1px solid #607267;border-radius:6px;color:var(--ink);background:#1b2821;text-align:center;font-weight:710;font-size:.88rem}.btn.primary{background:var(--mint);color:#10231b;border-color:var(--mint)}.btn:hover{filter:brightness(1.12)}.nav{position:sticky;top:0;z-index:3;background:#121916;border-bottom:1px solid var(--line)}.nav .wrap{display:flex;align-items:center;gap:24px;overflow-x:auto;scrollbar-width:thin}.nav a{display:grid;place-items:center;white-space:nowrap;min-height:54px;text-decoration:none;font-size:.88rem;font-weight:710;color:var(--soft);border-bottom:3px solid transparent;padding-top:3px}.nav a[aria-current]{color:var(--ink);border-bottom-color:var(--mint)}.screen{padding:clamp(27px,6vw,62px) 0 46px;min-height:300px}.screen:not([hidden]){animation:arrive 320ms ease-out both}@keyframes arrive{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.kicker{color:var(--mint);margin-bottom:9px}.headline{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:20px}.headline p:not(.micro){margin-top:10px;max-width:61ch}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.card{border:1px solid var(--line);background:var(--surface);padding:16px 17px;border-radius:9px;min-width:0}.card b{display:block;font-size:1.15rem;overflow-wrap:anywhere;margin-top:8px}.card .micro{color:var(--soft);letter-spacing:.065em}.section-gap{margin-top:26px}.article{padding:18px 0;border-top:1px solid var(--line)}.article h3{margin-top:4px}.article p:not(.micro){margin-top:6px;overflow-wrap:anywhere}.article .micro{color:var(--mint);letter-spacing:.065em}.strip{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:clamp(14px,4vw,23px);margin-top:20px}.strip p{margin:7px 0 12px}.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:15px 0 9px}.filters label{font-size:.88rem}.filters select,.filters input{width:auto;min-height:44px;border-radius:6px;padding:7px 11px;background:#1b2821;border:1px solid #607267;color:var(--ink)}.filters input{flex:1 1 180px;min-width:0}.foot{border-top:1px solid var(--line);padding:18px 0 22px;color:var(--soft)}.foot p{font-size:.8rem}.stage{min-height:100px}.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.photos img{width:100%;height:auto;display:block;border-radius:7px;max-height:420px;object-fit:contain;background:#101612}.tiny{font-size:.82rem}.notice{padding:13px;border-left:3px solid #92b7a4;background:#1b2821;margin:12px 0}.gear{min-height:40px;font-size:.83rem}.message{min-height:1.45em;font-size:.88rem;color:var(--mint);margin-top:10px!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:630px){:root{--page:calc(100% - 28px)}.top{min-height:62px}.nav .wrap{gap:19px}.nav a{min-height:48px}.hero h1{font-size:clamp(4.1rem,16vw,7rem)}.hero::after{opacity:.66;right:8vw}.cards{grid-template-columns:1fr 1fr}.card{padding:12px}.photos{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}} 
 </style>
-</head>
-<body>
-<header class="wrap mast"><a href="#inicio"><span class="brand" aria-hidden="true">F/</span> MI FESTIVA</a><small>Ford · 1993</small></header>
-<main class="wrap">
-<section id="home" aria-labelledby="title">
- <div class="hero"><div><p class="eyebrow">Maracaibo · 1993</p><h1 id="title">Mi Festiva</h1><p class="muted">Automático, turquesa y único. El mejor Festiva de la faz de la Tierra.</p></div>
- <svg viewBox="53 532 540 370" role="img" aria-label="Retrato ilustrado del Festiva turquesa, de cinco puertas, con faros rectangulares y parachoques negros" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="hoodPaint" x1=".15" y1="0" x2=".7" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#74e6ec"/><stop offset=".5" stop-color="#24c9d7"/><stop offset="1" stop-color="#0799ad"/></linearGradient>
- <linearGradient id="sidePaint" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#45d3df"/><stop offset=".44" stop-color="#0baec2"/><stop offset="1" stop-color="#075d70"/></linearGradient>
- <linearGradient id="frontPaint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1cc4d5"/><stop offset="1" stop-color="#06748b"/></linearGradient>
- <linearGradient id="windGlass" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#151d23"/><stop offset=".4" stop-color="#496069"/><stop offset=".73" stop-color="#33454b"/><stop offset="1" stop-color="#152329"/></linearGradient>
- <linearGradient id="windowDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c282d"/><stop offset=".62" stop-color="#33444b"/><stop offset="1" stop-color="#121c20"/></linearGradient>
- <linearGradient id="bumperRubber" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#58656a"/><stop offset=".44" stop-color="#313d42"/><stop offset="1" stop-color="#101719"/></linearGradient>
- <linearGradient id="lampWhite" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#b6c1c3"/><stop offset=".34" stop-color="#f4f7ed"/><stop offset=".67" stop-color="#b0bec0"/><stop offset="1" stop-color="#6f838a"/></linearGradient>
- <linearGradient id="lampAmber" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78401d"/><stop offset=".4" stop-color="#f7a844"/><stop offset="1" stop-color="#a84f13"/></linearGradient>
- <radialGradient id="rimMetal"><stop stop-color="#e3e7e2"/><stop offset=".66" stop-color="#bac3c4"/><stop offset="1" stop-color="#748289"/></radialGradient>
-</defs>
-<path d="M73 798c61-25 125-44 273-55 127-9 201-80 229-40 29 42-50 101-148 137C283 893 117 869 76 839c-16-12-17-31-3-41Z" fill="#061416" opacity=".64"/>
-<g transform="translate(550 731) rotate(13)">
- <ellipse rx="21" ry="41" fill="#11181b"/><ellipse cx="4" cy="0" rx="16" ry="32" fill="#28363a"/><ellipse cx="6" cy="0" rx="11" ry="25" fill="url(#rimMetal)"/><path d="M2-18q7-6 9-1m-10 30q5 9 8 4" fill="none" stroke="#647377" stroke-width="2.4" stroke-linecap="round"/>
-</g>
-<path d="M320 744 434 662 428 749 360 800 329 776Z" fill="url(#sidePaint)"/>
-<path d="M346 770 431 664 489 635 561 613c10 17 14 45 15 66-7-2-15-1-23 6-13 11-20 31-22 55l-97 64c-5 13-16 18-27 22l-63-5Z" fill="url(#sidePaint)" stroke="#123d47" stroke-width="2.8" stroke-linejoin="round"/>
-<path d="M199 648c13-21 42-57 63-75 15-15 38-18 66-20 57-6 155-11 194-4 13 4 30 36 45 66l-135 52-37-8Z" fill="url(#hoodPaint)" stroke="#1a626d" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M269 575c38-4 126-5 158-1l-12 74c-1 6-5 9-11 8l-192-8c-8 0-9-5-4-11 18-21 44-51 61-62Z" fill="url(#windGlass)" stroke="#121b1d" stroke-width="4" stroke-linejoin="round"/>
-<path d="M264 592q12-10 26-12l-37 65-19-1Zm44-12 26-1-36 71-25-1Zm67 1 11 .6-29 71-11-.5Z" fill="#9eb8b5" opacity=".19"/>
-<path d="M227 642c37 1 61 7 85 10m-20-6c25-1 65 5 106 9" fill="none" stroke="#101a1d" stroke-width="3.3" stroke-linecap="round"/>
-<path d="M433 580c4-13 22-18 39-20l49-8c14 8 32 42 43 63l-133 43Q433 603 433 580Z" fill="url(#windowDark)" stroke="#15252a" stroke-width="4.5" stroke-linejoin="round"/>
-<path d="m477 562 25 72m18-78 28 63" fill="none" stroke="#141d20" stroke-width="6" stroke-linecap="round"/>
-<path d="M442 589c8-9 20-12 27-9l16 36-45 16Zm56-25 17-2 23 49-18 9Z" fill="#819999" opacity=".12"/>
-<path d="M90 719c14-15 57-44 111-71 14-2 108 6 190 12 14 1 29 4 43 2-32 22-68 52-104 80L92 730Z" fill="url(#hoodPaint)" stroke="#176a77" stroke-width="2.3" stroke-linejoin="round"/>
-<path d="M110 714c45-29 79-44 91-50 28 4 107 8 158 11-57 2-102 2-158-1-37 14-60 27-91 40Z" fill="#87eff2" opacity=".23"/>
-<path d="M424 669c2 27 4 53 4 77l-1 42m74-155c4 23 9 49 9 71v38m-78-14 49-21c20-10 52-26 83-44" fill="none" stroke="#146572" stroke-width="2.1" stroke-linecap="round"/>
-<path d="M436 645c8-5 20-9 31-9 10 0 13 7 8 13-10 6-27 11-42 13Z" fill="#18272a" stroke="#34494e" stroke-width="2.1"/>
-<path d="m492 692 10-4m42-19 7-4" stroke="#16282c" stroke-width="5.2" stroke-linecap="round"/>
-<path d="M436 755c34-17 67-32 99-57l-3 10c-26 21-58 39-98 57Z" fill="#233538" opacity=".96"/>
-<path d="M85 727c7-6 15-5 35-3l209 17c8 1 15 8 17 23l1 16c-49 4-193-20-266-27Z" fill="url(#frontPaint)" stroke="#1b4e5a" stroke-width="2.7"/>
-<path d="m91 724 29 2-2 30-30-5Zm179 12 45 4-1 31-46-6Z" fill="url(#lampWhite)" stroke="#2d3d42" stroke-width="3"/>
-<path d="m84 723 7 1-3 27-8-1Zm236 18c10 0 20 5 21 17l3 17-22-5Z" fill="url(#lampAmber)" stroke="#593d2a" stroke-width="2.1"/>
-<path d="m125 732 49 5c9 1 9 8 17 8s11-6 18-5l48 5-3 17-132-14Z" fill="#11262e" stroke="#1cdae1" stroke-width="2.7" stroke-linejoin="round"/>
-<path d="m127 741 123 14" fill="none" stroke="#087f93" stroke-width="3.6" stroke-linecap="round"/>
-<ellipse cx="187" cy="748" rx="10" ry="6" transform="rotate(6 187 748)" fill="#163f74" stroke="#a4d8e0" stroke-width="1.7"/><path d="m183 748 7 1" stroke="#e0edf0" stroke-width="1.2" stroke-linecap="round"/>
-<g transform="translate(404 823) rotate(15)">
- <ellipse cx="-4" rx="31" ry="56" fill="#10191c"/><ellipse cx="3" rx="26" ry="49" fill="#263437"/><ellipse cx="7" rx="19" ry="38" fill="url(#rimMetal)" stroke="#88979b" stroke-width="1.5"/>
- <path d="M5-29q6-4 9 1M20-11q2 8-.3 12M18 13q-1 10-5 14M2 27q-4-2-5-10M-6 4q-1-10 1-15M-1-21q1-5 4-6" fill="none" stroke="#57676c" stroke-width="3" stroke-linecap="round"/><ellipse cx="7" rx="4" ry="7" fill="#829194"/>
-</g>
-<path d="M70 761c8-6 21-6 30-5l212 23c21 1 36 2 50-3l29-15c4-3 9-6 13-4-9 7-19 19-24 34-4 11-6 21-8 36-14 9-38 16-69 18-70 4-179-13-228-42-10-7-11-29-5-42Z" fill="url(#bumperRubber)" stroke="#18292d" stroke-width="3" stroke-linejoin="round"/>
-<path d="M73 774c55 15 151 25 227 29 27 2 53-2 78-16M72 787c59 19 150 28 222 33 24 2 45 0 66-8" fill="none" stroke="#778488" stroke-opacity=".33" stroke-width="2.6" stroke-linecap="round"/>
-<path d="m81 774 22 5-.5 8-19-4Zm188 21 34 3-1 9-33-4Z" fill="#492e23" stroke="#151d20" stroke-width="2.2"/>
-<path d="M148 818c37 7 73 11 107 13" fill="none" stroke="#283a40" stroke-width="2"/>
-</svg>
- </div>
- <div class="actions">
-  <a class="button primary main-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdQgFtQIhm_tc_9pt1pKSe6svOSu2pMgzWLcXBABAlSAR887g/viewform" rel="noopener noreferrer">Registrar mantenimiento</a>
-  <a class="button" href="#garaje">Ver el carro en 3D</a>
-  <a class="button" href="#simulador">Jugar</a>
- </div>
- <p class="helper">Los registros y adjuntos se guardan en Google con tu cuenta autorizada.</p>
-</section>
-<section id="garage" class="pane" aria-labelledby="garageTitle" hidden>
- <a class="back" href="#inicio">‹ Inicio</a><h2 id="garageTitle">Garaje 3D</h2>
- <canvas id="model" class="model" width="660" height="340" aria-label="Modelo 3D estilizado del Festiva"></canvas>
- <div class="model-tools"><label>Giro <input id="orbit" type="range" min="0" max="360" value="145"></label><label>Color <input id="modelPaint" type="color" value="#12b7cb"></label><button id="resetOrbit" class="button" type="button">Centrar</button></div>
- <p class="helper">Modelo de tu Festiva: turquesa, defensa negra y faros rectangulares. El color también cambia en el simulador.</p>
-</section>
-<section id="game" class="pane" aria-labelledby="gameTitle" hidden>
- <a class="back" href="#inicio">‹ Inicio</a><h2 id="gameTitle">Una vuelta en el Festiva</h2>
- <div class="screen"><canvas id="road" class="road" width="900" height="500" aria-label="Circuito arcade de tres carriles"></canvas><div class="hud"><span id="speed">0 km/h</span><span id="distance">0 / 1.000 m</span></div></div>
- <p class="control-hint" id="gameHint">Toca Jugar. Se acelera solo; toca las flechas para cambiar de carril.</p>
- <div class="controls"><button id="left" class="button steer" type="button" aria-label="Cambiar al carril izquierdo"><strong aria-hidden="true">←</strong> Izq.</button><button id="play" class="button primary" type="button">Jugar</button><button id="right" class="button steer" type="button" aria-label="Cambiar al carril derecho">Der. <strong aria-hidden="true">→</strong></button></div>
- <div class="after-controls"><button id="resetDriving" class="button" type="button">Reiniciar</button><div class="progress-line"><progress id="lapProgress" max="1000" value="0" aria-label="Progreso del kilómetro"></progress><span id="lapBest">Sin récord</span></div></div>
- <p class="helper desktop-only">Teclado: ← / → cambian de carril; Espacio pausa o reanuda.</p>
-</section>
-<noscript><p class="helper">El registro en Google abre sin JavaScript en esta página. El garaje y el juego necesitan JavaScript.</p></noscript>
+</head><body>
+<header class="banner"><div class="wrap top"><a href="#inicio" class="wordmark">Mi <span>Festiva</span></a><span class="micro place">Maracaibo, Vzla.</span></div></header>
+<nav class="nav" aria-label="Secciones"><div class="wrap"><a href="#inicio">Inicio</a><a href="#historial">Historial</a><a href="#ficha">Ficha</a><a href="#garaje">Garaje</a><a href="#simulador">Conducir</a></div></nav>
+<main>
+<section id="inicio" aria-labelledby="home-title"><div class="hero"><div class="wrap"><div class="hero-content"><p class="micro">Ford Festiva · Automático · Turquesa</p><h1 id="home-title">Mi Festiva</h1><p class="intro">El mejor Festiva del 93 de la faz de la Tierra. Lo que se le hizo, lo que falta y una vuelta al volante.</p><div class="actions"><a href="#historial" class="btn primary">Ver historial</a><a href="#ficha" class="btn">Ver ficha</a></div></div></div></div>
+<div class="wrap screen"><div class="headline"><div><p class="micro kicker">Bitácora</p><h2>Al día con el 93</h2></div><a class="btn form-link" target="_blank" rel="noopener">Registrar trabajo ↗</a></div><div class="cards"><div class="card"><p class="micro">Último trabajo registrado</p><b id="home-work">Sin registro cargado</b></div><div class="card"><p class="micro">Odómetro más reciente</p><b id="home-odo">Por confirmar</b></div><div class="card"><p class="micro">Desde</p><b>Diciembre de 2023</b></div></div><div class="actions"><a href="#garaje" class="btn">Explorar el garaje</a><a href="#simulador" class="btn">Entrar al circuito</a></div></div></section>
+<section id="historial" class="wrap screen" aria-labelledby="history-title" hidden><div class="headline"><div><p class="micro kicker">Bitácora de taller</p><h2 id="history-title">Historial</h2><p class="muted">Servicios, reparaciones, kilometraje y comprobantes.</p></div><a class="btn primary form-link" target="_blank" rel="noopener">Registrar trabajo ↗</a></div>
+<div class="filters" id="filters" hidden><label class="sr" for="filter">Buscar en la bitácora</label><input id="filter" type="search" placeholder="Buscar en la bitácora"><label class="sr" for="type">Filtrar por tipo</label><select id="type"><option value="">Todos los tipos</option></select></div><div id="entries"></div><div id="next" class="strip" hidden></div><div id="costs" class="strip" hidden></div>
+<aside class="strip"><h3>Conectar tus registros privados</h3><p class="muted">Tu hoja de Google no se publica. Para revisarla aquí, abre la pestaña Historial, Pendientes o Respuestas de formulario 1 y descarga esa pestaña como CSV. Luego selecciona el archivo. La página lo lee en este dispositivo y no lo envía ni lo conserva al cerrar.</p><div class="actions"><a class="btn" id="open-sheet" target="_blank" rel="noopener">Abrir mi hoja en Google ↗</a><button class="btn" id="import-btn">Abrir un CSV</button><button class="btn" id="forget" hidden>Quitar CSV de la pantalla</button><input hidden type="file" id="import-file" accept=".csv,text/csv" multiple></div><p class="message" id="import-message" role="status"></p></aside></section>
+<section id="ficha" class="wrap screen" aria-labelledby="spec-title" hidden><div class="headline"><div><p class="micro kicker">Datos del vehículo</p><h2 id="spec-title">La ficha del 93</h2></div></div><div class="cards"><div class="card"><p class="micro">Marca y modelo</p><b>Ford Festiva</b></div><div class="card"><p class="micro">Año</p><b>1993</b></div><div class="card"><p class="micro">Transmisión</p><b>Automática</b></div><div class="card"><p class="micro">Color</p><b>Turquesa</b></div><div class="card"><p class="micro">Adquirido</p><b>Diciembre de 2023</b></div><div class="card"><p class="micro">Odómetro</p><b id="spec-odo">Por confirmar</b></div><div class="card"><p class="micro">Motor / cilindrada</p><b>Por confirmar</b></div></div><p class="muted tiny">Sin placa, VIN ni documentos personales en la web pública.</p></section>
+<section id="garaje" class="wrap screen" aria-labelledby="garage-title" hidden><div class="headline"><div><p class="micro kicker">Taller visual</p><h2 id="garage-title">Garaje</h2></div></div><div id="garage-stage" class="stage"></div><aside class="strip"><h3>Tus fotos del Festiva</h3><p class="muted">Selecciona tus fotos reales para verlas aquí. Se abren solo en esta pestaña; no se publican ni se suben al sitio.</p><input id="photo-files" type="file" accept="image/*" multiple aria-label="Abrir fotos privadas"><div class="photos" id="photos"></div></aside></section>
+<section id="simulador" class="wrap screen" aria-labelledby="drive-title" hidden><div class="headline"><div><p class="micro kicker">Pista de pruebas</p><h2 id="drive-title">Una vuelta</h2><p class="muted">Conducción arcade en un circuito cerrado. No simula las prestaciones mecánicas del Festiva real.</p></div></div><div id="drive-stage" class="stage"></div></section>
 </main>
+<footer class="foot"><div class="wrap"><p>Mi Festiva · Hecho para disfrutarlo y llevarlo al día.</p></div></footer>
 <script>
+(() => {
 'use strict';
-const $=id=>document.getElementById(id);
-let current='home';
-const views={inicio:'home',garaje:'garage',simulador:'game'};
-function readRoute(){return views[location.hash.slice(1)]||'home'}
-function route(){
- const next=readRoute();if(current==='game'&&next!=='game')pause(true);
- current=next;['home','garage','game'].forEach(id=>$(id).hidden=id!==next);
- if(next==='garage')drawModel();
- if(next==='game')drawRoad();
+const by=id=>document.getElementById(id);
+const forms='https://docs.google.com/forms/d/e/1FAIpQLSdQgFtQIhm_tc_9pt1pKSe6svOSu2pMgzWLcXBABAlSAR887g/viewform';
+document.querySelectorAll('.form-link').forEach(link=>link.href=forms);
+const sheetsSearch='https://drive.google.com/drive/search?q='+encodeURIComponent('Mi Festiva - Historial y mantenimiento');
+function sheetFromHash(){
+ let s=new URLSearchParams(location.hash.split('?')[1]||'').get('sheet')||'';
+ try{const u=new URL(s);if(u.origin==='https://docs.google.com'&&/^\/spreadsheets\/d\/[A-Za-z0-9_-]{20,}\/edit$/.test(u.pathname))return u.origin+u.pathname;}catch{}
+ return '';
 }
-const road=$('road'), ctx=road.getContext('2d'), W=900,H=500,HY=160;
-let paint='#12b7cb';
-let distance=0,speed=0,elapsed=0,lane=0,car=0,running=false,finished=false,last=0,frame=0,hudWhen=0,sky=null;
-const goal=1000, coarse=matchMedia('(pointer: coarse)'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let best=0;try{best=Number(localStorage.getItem('mi-festiva-simple-best'))||0;}catch(_){}
-const targets=[[108,-1],[230,1],[365,0],[525,-1],[690,1],[860,0]];
-let hit=new Set(),brakeUntil=0;
-function rect(fill,x,y,w,h){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h)}
-function poly(fill,pts){ctx.fillStyle=fill;ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()}
-function bend(z){return Math.sin(z/125)*70+Math.sin(z/310)*40}
-function point(z){const near=69/(69+z), y=HY+(H-HY)*near, mid=W/2+(bend(distance+z)-bend(distance))*near, half=24+near*355;return {y,mid,half,near}}
-function drawRoad(){
- if(!ctx)return;
- if(!sky){sky=ctx.createLinearGradient(0,0,0,230);sky.addColorStop(0,'#274a69');sky.addColorStop(.64,'#7daaa4');sky.addColorStop(1,'#ffd3a0');}
- rect(sky,0,0,W,H);ctx.fillStyle='#ffd297';ctx.beginPath();ctx.arc(690,87,38,0,Math.PI*2);ctx.fill();
- poly('#457d70',[[0,180],[120,96],[182,125],[252,79],[364,165],[458,142],[553,93],[655,165],[781,116],[900,164],[900,225],[0,225]]);
- poly('#35665e',[[0,177],[115,141],[215,163],[309,124],[433,174],[549,153],[708,170],[850,148],[900,172],[900,238],[0,238]]);
- const step=coarse.matches?5:3;
- for(let y=HY+1;y<H;y+=step){
-  let n=(y-HY)/(H-HY),world=distance+69*(1/n-1),mid=W/2+(bend(world)-bend(distance))*n,w=24+n*355,strip=Math.floor(world/12)%2;
-  rect(strip?'#477d67':'#416e61',0,y,W,step);
-  rect(strip?'#edcea4':'#2e796f',mid-w-8*n,y,2*w+16*n,step);
-  rect(strip?'#34424a':'#394850',mid-w,y,2*w,step);
-  if(strip){rect('#e4d9b6',mid-w/3-2*n,y,4*n,step);rect('#e4d9b6',mid+w/3-2*n,y,4*n,step);}
+let approvedSheet=sheetFromHash();
+by('open-sheet').href=approvedSheet||sheetsSearch;
+const pages=['inicio','historial','ficha','garaje','simulador'];
+let active='', generation=0, cleanup=null;
+async function route(){
+ const slug=location.hash.slice(1).split('?')[0];
+ const next=pages.includes(slug)?slug:'inicio';
+ const supplied=sheetFromHash();if(supplied){approvedSheet=supplied;by('open-sheet').href=approvedSheet;}
+ if(active===next)return;
+ generation++;const g=generation;
+ if(cleanup){cleanup();cleanup=null;}
+ if(active==='garaje')by('garage-stage').replaceChildren();
+ if(active==='simulador')by('drive-stage').replaceChildren();
+ pages.forEach(p=>by(p).hidden=p!==next);
+ document.querySelectorAll('nav a').forEach(link=>link.hash==='#'+next?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current'));
+ const moved=!!active;active=next;if(moved)window.scrollTo(0,0);
+ if(next!=='garaje'&&next!=='simulador')return;
+ const mount=by(next==='garaje'?'garage-stage':'drive-stage');
+ mount.textContent='Cargando la vista 3D…';
+ try{
+   const stage=await import('./drive.mjs?v=6');
+   if(g!==generation)return;
+   mount.replaceChildren();mount.classList.remove('notice');
+   const release=await stage.mountStage(mount,next==='garaje'?'garage':'drive');
+   if(g!==generation){if(typeof release==='function')release();return;}cleanup=typeof release==='function'?release:null;
+ }catch(e){if(g===generation){mount.textContent='No se pudo abrir el 3D en este navegador. El historial, la ficha y las fotos locales siguen disponibles.';mount.classList.add('notice');}}
+}
+addEventListener('hashchange',route);route();
+const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+function parseCSV(csv){
+ csv=csv.replace(/^\uFEFF/,'');let row=[],rows=[],field='',quoted=false;
+ for(let i=0;i<csv.length;i++){
+  const ch=csv[i];
+  if(quoted){
+    if(ch==='"'&&csv[i+1]==='"'){field+='"';i++;}
+    else if(ch==='"')quoted=false;
+    else field+=ch;
+  }else if(ch==='"'&&!field)quoted=true;
+  else if(ch===','){row.push(field);field='';}
+  else if(ch==='\n'||ch==='\r'){
+    if(ch==='\r'&&csv[i+1]==='\n')i++;
+    row.push(field);if(row.some(Boolean))rows.push(row);row=[];field='';
+  }else field+=ch;
  }
- for(let j=targets.length-1;j>=0;j--){
-  const [mark,ln]=targets[j],z=mark-distance;if(z<=0||z>240||hit.has(j))continue;
-  const a=point(z),x=a.mid+ln*a.half*.65,y=a.y,s=8+20*a.near;
-  poly('#69e5cc',[[x,y-s*1.55],[x+s,y-s*.6],[x,y],[x-s,y-s*.6]]);
-  poly('#d4fff4',[[x,y-s*1.41],[x+s*.63,y-s*.63],[x,y-s*.37],[x-s*.63,y-s*.63]]);
- }
- const x=W/2+car*216,y=H-64;
- ctx.fillStyle='#091824aa';ctx.beginPath();ctx.ellipse(x,y+35,86,15,0,0,Math.PI*2);ctx.fill();
- rect('#171d25',x-73,y+8,21,27);rect('#171d25',x+52,y+8,21,27);
- poly(paint,[[x-69,y-6],[x-48,y-44],[x+48,y-44],[x+69,y-6],[x+74,y+23],[x-74,y+23]]);
- poly('#1c3b49',[[x-43,y-38],[x+43,y-38],[x+56,y-13],[x-56,y-13]]);
- rect('#29363b',x-73,y+13,146,15);rect('#18242a',x-71,y+23,142,6);rect('#aa5047',x-68,y-4,33,13);rect('#aa5047',x+35,y-4,33,13);rect('#e48943',x-68,y-4,10,6);rect('#e48943',x+58,y-4,10,6);rect('#c4d4ce',x-19,y+2,38,3);
+ if(quoted)throw Error('El archivo contiene una fila incompleta.');
+ row.push(field);if(row.some(Boolean))rows.push(row);return rows;
 }
-function updateHud(now=0,force=false){
- if(!force&&hudWhen&&now-hudWhen<85)return;hudWhen=now;
- $('speed').textContent=Math.round(speed)+' km/h';$('distance').textContent=Math.floor(distance)+' / 1.000 m';
- $('lapProgress').value=distance;$('lapBest').textContent=best>0?'Mejor: '+best.toFixed(1)+' s':'Sin récord';
+const purchase={type:'Adquisición',date:'Diciembre de 2023',system:'General',description:'Compra del Ford Festiva automático de 1993.',sort:20231201};
+const typeNames={mantenimiento:'Mantenimiento',preventivo:'Mantenimiento',servicio:'Servicio',reparacion:'Reparación',diagnostico:'Diagnóstico',gasto:'Gasto',combustible:'Combustible',adquisicion:'Adquisición',pendiente:'Pendiente'};
+function dateKey(day){
+ const raw=String(day||'');const iso=raw.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/);
+ if(iso)return +(iso[1]+iso[2]+(iso[3]||'01'));
+ const local=raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+ return local?+(local[3]+local[2].padStart(2,'0')+local[1].padStart(2,'0')):0;
 }
-function tick(now){
- frame=0;if(!running)return;
- let dt=Math.min(.055,Math.max(0,(now-last)/1000));last=now;elapsed+=dt;
- let limit=elapsed<brakeUntil?35:132;speed=Math.max(0,Math.min(limit,speed+57*dt));
- let from=distance;distance=Math.min(goal,distance+speed/3.6*dt);
- car=reduce.matches?lane:car+(lane-car)*Math.min(1,dt*11);
- targets.forEach(([mark,ln],i)=>{if(from<mark&&distance>=mark&&!hit.has(i)){hit.add(i);if(lane===ln){brakeUntil=elapsed+.85;speed=35;}}});
- if(distance>=goal){
-   finished=true;running=false;speed=0;if(best===0||elapsed<best){best=elapsed;try{localStorage.setItem('mi-festiva-simple-best',String(best));}catch(_){}}
-   $('play').textContent='Otra vuelta';$('gameHint').textContent='¡Kilómetro completado! Tiempo: '+elapsed.toFixed(1)+' s.';
-   updateHud(now,true);drawRoad();return;
- }
- updateHud(now);drawRoad();frame=requestAnimationFrame(tick);
+function safeDriveURL(value){
+ try{const u=new URL(String(value).trim());return u.origin==='https://drive.google.com'&&/^\/(?:file\/d\/[\w-]+\/view|open|uc)$/.test(u.pathname)?u.href:'';}catch{return '';}
 }
-function steer(d){lane=Math.max(-1,Math.min(1,lane+d));if(!running){car=lane;drawRoad();}}
-function pause(silent=false){
- if(!running)return;running=false;if(frame)cancelAnimationFrame(frame);frame=0;
- $('play').textContent='Continuar';if(!silent)$('gameHint').textContent='En pausa. Toca Continuar para seguir.';
+function convert(rows){
+ const headers=rows.shift()?.map(normalize)||[];
+ const index=name=>headers.findIndex(s=>s===name||s.startsWith(name+' '));
+ const col=(row,name)=>String(row[index(name)]??'').trim();
+ const usePending=headers.includes('fecha_objetivo')&&headers.includes('prioridad');
+ const useHistory=headers.includes('descripcion')&&!usePending;
+ const useForm=headers.some(h=>h.includes('que paso o que trabajo se hizo'));
+ if(!useHistory&&!useForm&&!usePending)throw Error('El CSV no es de Historial, Pendientes ni Respuestas de formulario 1.');
+ return rows.map(row=>{
+   if(usePending){
+    const date=col(row,'fecha_objetivo'), km=col(row,'kilometraje_objetivo');
+    if(/^(cerrad|completad|resuelt|cancelad)/i.test(normalize(col(row,'estado'))))return null;
+    return {type:'Pendiente',date,sort:dateKey(date),description:col(row,'descripcion'),system:col(row,'sistema'),nextDate:date,nextKm:km, work:col(row,'notas')};
+   }
+   if(useHistory){
+    const kind=normalize(col(row,'tipo')); if(kind==='adquisicion')return null;
+    const date=col(row,'fecha');
+    const nums=['costo_repuestos','costo_mano_obra'].map(k=>Number(col(row,k).replace(',','.'))).filter(n=>Number.isFinite(n)&&n>=0);const amount=nums.reduce((sum,n)=>sum+n,0);const currency=col(row,'moneda').toUpperCase();
+    const parts=amount?[String(amount),currency].filter(Boolean):[];
+    const odo=col(row,'kilometraje');return {type:typeNames[kind]||col(row,'tipo')||'Trabajo',date,sort:dateKey(date),system:col(row,'sistema'),description:col(row,'descripcion'),work:col(row,'trabajo_realizado'),odo:odo?[odo,col(row,'unidad_odometro')].filter(Boolean).join(' '):'',cost:parts.join(' '),amount,currency,nextDate:col(row,'proxima_fecha'),nextKm:col(row,'proximo_km'),evidence:safeDriveURL(col(row,'evidencia_url')||col(row,'comprobante_url'))};
+   }
+   const date=col(row,'fecha del trabajo')||col(row,'marca temporal');
+   return {type:'Trabajo',date,sort:dateKey(date)||dateKey(col(row,'marca temporal')),description:row[headers.findIndex(v=>v.includes('que paso o que trabajo se hizo'))]?.trim(),odo:col(row,'odometro'),evidence:safeDriveURL(col(row,'foto o comprobante'))};
+ }).filter(r=>r&&r.description);
 }
-function reset(){
- if(frame)cancelAnimationFrame(frame);frame=0;distance=0;speed=0;elapsed=0;lane=0;car=0;running=false;finished=false;hit=new Set();brakeUntil=0;hudWhen=0;
- $('play').textContent='Jugar';$('gameHint').textContent='Toca Jugar. Se acelera solo; toca las flechas para cambiar de carril.';updateHud(0,true);drawRoad();
-}
-function play(){
- if(running){pause();return;}if(finished)reset(); if(!ctx){$('gameHint').textContent='Este navegador no pudo iniciar el gráfico. Prueba en Safari o Chrome actualizado.';return;}
- running=true;last=performance.now();$('play').textContent='Pausa';$('gameHint').textContent='Esquiva los marcadores turquesa cambiando de carril.';frame=requestAnimationFrame(tick);
-}
-$('play').addEventListener('click',play);
-$('left').addEventListener('click',()=>steer(-1));$('right').addEventListener('click',()=>steer(1));$('resetDriving').addEventListener('click',reset);
-window.addEventListener('keydown',e=>{
- if(current!=='game'||e.target?.matches('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!e.repeat)steer(e.key==='ArrowLeft'?-1:1);}
- if(e.code==='Space'&&!e.target?.matches('button,a')){e.preventDefault();if(!e.repeat)play();}
-});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
-window.addEventListener('pagehide',()=>pause(true));
-const preview=$('model'), view3=preview.getContext('2d'), spin=$('orbit'), swatch=$('modelPaint');
-const mesh=[], decals=[];
-function face(v,c){mesh.push([v,c]);}
-function body(lo,hi,color){const a=lo,b=hi;for(let i=0;i<4;i++){const j=(i+1)%4;face([a[i],a[j],b[j],b[i]],color);}face(b,color);}
-function shade(hex,f){return '#'+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(hex.slice(i,i+2),16)*f)).toString(16).padStart(2,'0')).join('');}
-function box(x,y,z,w,h,d,c){const loop=(yy)=>[[x,yy,z],[x+w,yy,z],[x+w,yy,z+d],[x,yy,z+d]];body(loop(y),loop(y+h),c);}
-function loop(left,right,yLeft,yRight,z){return [[left,yLeft,-z],[right,yRight,-z],[right,yRight,z],[left,yLeft,z]];}
-body(loop(-1.965,2.04,.36,.34,.76),loop(-1.99,2.02,.90,.81,.81),'paint');
-body(loop(-1.99,2.02,.89,.805,.81),loop(-1.90,1.10,1.00,.975,.785),'paintHi');
-body(loop(-1.90,1.10,.992,.97,.78),loop(-1.65,.60,1.65,1.65,.673),'#253a42');
-body(loop(-1.67,.62,1.632,1.632,.678),loop(-1.60,.55,1.71,1.71,.65),'paintHi');
-body(loop(1.91,2.085,.302,.302,.750),loop(1.94,2.085,.505,.505,.84),'#222c31');
-body(loop(-2.06,-1.91,.31,.31,.76),loop(-2.085,-1.91,.53,.53,.81),'#252f32');
-box(2.077,.468,-.80,.015,.045,1.60,'#3c484d');
-box(1.961,.61,-.460,.096,.102,.92,'#078c9f');
-for(const h of [.630,.674])box(2.056,h,-.417,.012,.022,.834,'#12242b');
-for(const sign of [-1,1]){
- const z=sign*.811, Z=d=>sign*d;
- const side=([x,y,d])=>[x,y,Z(d)];
- const decal=(v,c)=>decals.push([sign,v.map(side),c]);
- const line=(a,b,t,c)=>decal([a,b,[b[0],b[1]+t,b[2]],[a[0],a[1]+t,a[2]]],c);
- line([-1.80,.613,.813],[1.05,.597,.813],.046,'#26363a');
- line([-1.54,.99,.787],[-1.42,1.64,.68],.035,'#1a282b');
- line([-.40,.991,.785],[-.27,1.633,.68],.032,'#17242a');
- line([-.40,.672,.815],[-.40,.986,.81],.013,'#1a8093');
- line([.78,.671,.815],[.78,.97,.786],.011,'#187889');
- line([-1.53,.864,.814],[-1.41,.864,.814],.037,'#17262c');
- line([-.25,.884,.815],[-.11,.884,.815],.035,'#17262c');
- decal([[-.99,1.616,.676],[-.79,1.62,.677],[-1.10,1.015,.781],[-1.27,1.015,.781]],'#354d55');
- decal([[-.05,1.615,.677],[.065,1.618,.677],[-.12,1.022,.779],[-.26,1.022,.781]],'#354951');
- box(.85,.988,sign===1?.765:-.924,.165,.086,.158,'#19272e');
- box(2.015,.600,sign===1?.474:-.718,.034,.147,.244,'#b7cbd0');
- box(2.049,.641,sign===1?.484:-.707,.009,.044,.214,'#eef7de');
- box(2.012,.61,sign===1?.728:-.809,.036,.138,.081,'#d9903a');
- box(2.087,.380,sign===1?.51:-.67,.006,.045,.158,'#915829');
- box(-2.016,.665,sign===1?.471:-.763,.032,.135,.292,'#923c39');
- box(-2.05,.727,sign===1?.493:-.741,.009,.051,.25,'#df7353');
- for(const px of [-1.30,1.30]){
-  const ring=(depth,r)=>Array.from({length:24},(_,i)=>{const a=2*Math.PI*i/24;return [px+r*Math.cos(a),.34+r*Math.sin(a),sign*depth];});
-  const tire=ring(.89,.344),inner=ring(.64,.344);
-  for(let i=0;i<24;i++){const j=(i+1)%24;face([tire[i],tire[j],inner[j],inner[i]],i%3?'#131d22':'#242f34');}
-  face(tire,'#222e33');face(ring(.898,.220),'#a8b6b8');face(ring(.906,.184),'#d2dad8');face(ring(.913,.059),'#829294');
-  for(let i=0;i<6;i++){const a=i*Math.PI/3,x=px+.119*Math.cos(a),y=.34+.119*Math.sin(a),d=Z(.914);face([[x-.023,y-.023,d],[x+.023,y-.023,d],[x+.027,y+.02,d],[x-.02,y+.028,d]],'#5b6e73');}
+let records=[];
+function node(tag,txt,css){const n=document.createElement(tag);n.textContent=txt||'';if(css)n.className=css;return n;}
+function render(){
+ const entries=by('entries');entries.replaceChildren();
+ const list=[...records].sort((a,b)=>b.sort-a.sort);
+ const last=list.find(r=>!['Combustible','Gasto','Pendiente'].includes(r.type));
+ by('home-work').textContent=last?(last.date||'Registrado sin fecha'):'Sin registro cargado';
+ by('home-odo').textContent=by('spec-odo').textContent=list.find(r=>r.odo)?.odo||'Por confirmar';
+ const plan=by('next');const due=list.filter(r=>r.nextDate||r.nextKm).sort((a,b)=>(dateKey(a.nextDate)||Infinity)-(dateKey(b.nextDate)||Infinity));
+ plan.replaceChildren();plan.hidden=!due.length;if(due.length){plan.append(node('h3','Próximos trabajos'));for(const r of due)plan.append(node('p',[r.description,r.nextDate,r.nextKm&&('Al llegar a '+r.nextKm+' km')].filter(Boolean).join(' · '),'muted'));}
+ const cost=by('costs');const totals=new Map();for(const r of list)if(r.amount&&r.currency)totals.set(r.currency,(totals.get(r.currency)||0)+r.amount);cost.replaceChildren();cost.hidden=!totals.size;
+ if(totals.size){cost.append(node('h3','Costos registrados'));for(const [currency,amount] of totals)cost.append(node('p',amount.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+currency,'muted'));}
+ by('forget').hidden=!records.length;by('filters').hidden=!records.length;
+ const query=normalize(by('filter').value),type=by('type').value;
+ const display=[...list,purchase].filter(r=>(!type||r.type===type)&&(!query||normalize([r.description,r.type,r.system,r.work].join(' ')).includes(query)));
+ if(!records.length)entries.append(node('p','La compra es la única entrada inicial. Los trabajos que estén en tu hoja privada aparecen aquí al abrir su CSV.','notice'));
+ if(!display.length)entries.append(node('p','No hay registros que coincidan con ese filtro.','notice'));
+ for(const r of display){
+  const item=node('article','','article');
+  item.append(node('p',[r.date||'Sin fecha',r.type,r.system].filter(Boolean).join(' · '),'micro'),node('h3',r.description));
+  if(r.work&&normalize(r.work)!==normalize(r.description))item.append(node('p','Trabajo: '+r.work,'muted'));
+  if(r.odo||r.cost)item.append(node('p',[r.odo&&('Odómetro: '+r.odo),r.cost&&('Costo: '+r.cost)].filter(Boolean).join(' · '),'muted tiny'));
+  if(r.evidence){const a=node('a','Abrir comprobante privado ↗','btn gear');a.href=r.evidence;a.target='_blank';a.rel='noopener';item.append(a);}
+  entries.append(item);
  }
 }
-face(Array.from({length:24},(_,i)=>{const a=i*Math.PI/12;return [2.069,.663+.039*Math.sin(a),.075*Math.cos(a)];}),'#b4d5d7');
-face(Array.from({length:24},(_,i)=>{const a=i*Math.PI/12;return [2.073,.663+.027*Math.sin(a),.056*Math.cos(a)];}),'#265481');
-function drawModel(){
-  if(!view3)return;
-  const a=Number(spin.value)*Math.PI/180, sin=Math.sin(a),cos=Math.cos(a), el=.43, ce=Math.cos(el),se=Math.sin(el);
-  const proj=([x,y,z])=>{const d=x*sin+z*cos;return [330+105*(x*cos-z*sin),225-105*(y*ce-d*se),d*ce+y*se];};
-  view3.clearRect(0,0,660,340);view3.fillStyle='#0a121a';view3.beginPath();view3.ellipse(330,239,219,41,0,0,2*Math.PI);view3.fill();
-  const ps=mesh.map(([v,c])=>({p:v.map(proj),c})).sort((a,b)=>a.p.reduce((n,p)=>n+p[2],0)/a.p.length-b.p.reduce((n,p)=>n+p[2],0)/b.p.length);
-  for(const {p,c} of ps){const [u,v,w]=p;const n=(v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0]);view3.fillStyle=c==='paint'||c==='paintHi'?shade(swatch.value,c==='paintHi'?(n<0?.84:1.12):(n<0?.70:.98)):c;view3.beginPath();p.forEach(([x,y],i)=>i?view3.lineTo(x,y):view3.moveTo(x,y));view3.closePath();view3.fill();}
-  if(Math.abs(cos)>.12)for(const [side,v,c] of decals)if(side*Math.sign(cos)>0){
-    const p=v.map(proj);view3.fillStyle=c;view3.beginPath();p.forEach(([x,y],i)=>i?view3.lineTo(x,y):view3.moveTo(x,y));view3.closePath();view3.fill();
-  }
+function refreshTypes(){
+ const sel=by('type');sel.replaceChildren(new Option('Todos los tipos',''));
+ [...new Set(records.map(r=>r.type).concat('Adquisición'))].sort().forEach(t=>sel.add(new Option(t,t)));
 }
-function recolor(v){
- if(!/^#[\da-f]{6}$/i.test(v))return;
- paint=swatch.value=v;try{localStorage.setItem('mi-festiva-paint-v2',v);}catch(_){}
- if(current==='garage')drawModel();if(current==='game')drawRoad();
-}
-try{recolor(localStorage.getItem('mi-festiva-paint-v2')||swatch.value);}catch(_){}
-swatch.addEventListener('input',()=>recolor(swatch.value));spin.addEventListener('input',drawModel);
-$('resetOrbit').addEventListener('click',()=>{spin.value=145;drawModel();});
-let drag=null;
-preview.addEventListener('pointerdown',e=>{drag=[e.pointerId,e.clientX,Number(spin.value)];try{preview.setPointerCapture(e.pointerId);}catch(_){}});
-preview.addEventListener('pointermove',e=>{if(drag?.[0]!==e.pointerId)return;spin.value=((drag[2]+(e.clientX-drag[1])*1.15)%360+360)%360;drawModel();});
-for(const ev of ['pointerup','pointercancel','lostpointercapture'])preview.addEventListener(ev,()=>{drag=null;});
-
-window.addEventListener('hashchange',route);
-updateHud(0,true);route();
-</script>
-</body>
-</html>
+by('import-btn').onclick=()=>by('import-file').click();
+by('import-file').onchange=async e=>{
+ const files=[...e.target.files];e.target.value='';
+ if(!files.length)return;
+ try{
+  if(files.length>5||files.some(f=>f.size>5e6))throw Error('Abre hasta cinco archivos CSV de menos de 5 MB cada uno.');
+  const added=(await Promise.all(files.map(async f=>convert(parseCSV(await f.text()))))).flat();
+  const unique=new Map(records.map(r=>[JSON.stringify(r),r]));added.forEach(r=>unique.set(JSON.stringify(r),r));records=[...unique.values()];
+  refreshTypes();render();by('import-message').textContent=records.length?records.length+' registros visibles solo en esta pestaña.':'El CSV no añadió trabajos al historial.';
+ }catch(e){by('import-message').textContent=e.message;}
+};
+by('forget').onclick=()=>{records=[];by('filter').value='';refreshTypes();render();by('import-message').textContent='Se quitaron los registros de la pantalla.';};
+by('filter').oninput=render;by('type').onchange=render;
+refreshTypes();render();
+let urls=[];
+by('photo-files').onchange=e=>{
+ const wall=by('photos');wall.replaceChildren();urls.forEach(URL.revokeObjectURL);
+ urls=[...e.target.files].filter(f=>/^image\/(?:jpeg|png|webp|gif|avif|bmp|heic|heif)$/.test(f.type)).slice(0,8).map(f=>URL.createObjectURL(f));
+ urls.forEach((u,i)=>{const img=node('img');img.src=u;img.alt='Foto local del Festiva '+(i+1);img.onerror=()=>img.replaceWith(node('p','No se abrió esta foto. Prueba con una copia JPG, PNG o WebP.','notice'));wall.append(img);});
+ if(!urls.length&&e.target.files.length)wall.append(node('p','Prueba con una copia JPG, PNG o WebP.','notice'));
+};
+})();
+</script></body></html>
