@@ -89,7 +89,7 @@ function addPhoto(token,item){
 }
 
 // Run only from the Apps Script editor. This function never reads the production history.
-function prepararPrueba_(){
+function prepararPrueba(){
   requireOwner_();
   const p=cfg_();
   if(p.getProperty('FESTIVA_SHEET_ID')||p.getProperty('FESTIVA_PHOTO_FOLDER'))throw new Error('Ya está configurado; no se crearán duplicados.');
