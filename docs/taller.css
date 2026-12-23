@@ -27,3 +27,5 @@
 @keyframes festiva-holo-tick{0%{opacity:.74}40%{opacity:1}66%{opacity:.85}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.holo-word,.holo-chip{animation:none!important;clip-path:none!important;filter:none!important;opacity:1!important}}
 @media(forced-colors:active){.holo-word,.holo-chip{color:CanvasText;background:none;-webkit-text-stroke:0;text-shadow:none;animation:none!important}}
+
+@media(max-width:720px){#drive-stage .fs-stage .fs-view{top:7.15rem;right:9px;left:auto;transform:none}}
