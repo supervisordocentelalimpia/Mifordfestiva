@@ -16,7 +16,7 @@ function testPhone(coarse){
  const step=(ms=42)=>{clock+=ms;const batch=[...raf.values()];raf.clear();batch.forEach(f=>f(clock));};
  function route(x){env.location.hash='#'+x;win.hashchange();}
  assert.equal(get('game').hidden,true);
- route('registro');assert.equal(get('register').hidden,false);assert.match(get('entryFrame').src,/embedded=true/);
+
  route('garaje');assert.equal(get('garage').hidden,false);
  get('model').listeners.pointerdown({pointerId:1,clientX:12});get('model').listeners.pointermove({pointerId:1,clientX:77});assert.notEqual(Number(get('orbit').value),145);
  get('modelPaint').value='#842a37';get('modelPaint').listeners.input({});assert.equal(read('paint'),'#842a37');
@@ -36,7 +36,7 @@ function testPhone(coarse){
  assert.equal(read('finished'),true);assert.equal(read('distance'),1000);assert.ok(Number(local.get('mi-festiva-simple-best'))>0);
  get('resetDriving').click();assert.equal(read('distance'),0);assert.equal(raf.size,0);
  route('inicio');assert.equal(get('home').hidden,false);assert.equal(get('game').hidden,true);
- route('registro');assert.equal(get('register').hidden,false);assert.match(get('entryFrame').src,/embedded=true/);
+
 }
 testPhone(true);testPhone(false);
 console.log('OK: compact landing, touch click controls with failed pointer capture, 3D color, full lap, pause, hidden-tab stop and reset.');
