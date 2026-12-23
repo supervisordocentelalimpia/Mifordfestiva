@@ -11,7 +11,7 @@ Bitácora de un Ford Festiva automático de 1993. El sitio estático vive en Git
 
 ## Dependencias y pruebas
 
-- Three.js [MIT](https://github.com/mrdoob/three.js/blob/r170/LICENSE), versión fijada a r170, incluye `TrackballControls`, `GLTFLoader` y `RoundedBoxGeometry`. El modelo se carga en portada, Garaje y Conducir; las páginas de datos no dependen del 3D. No se usan contenidos de Asphalt, Need for Speed o GTA.
+- Three.js [MIT](https://github.com/mrdoob/three.js/blob/r170/LICENSE), versión fijada a r170, incluye `TrackballControls`, `GLTFLoader` y `RoundedBoxGeometry`. La copia MIT se sirve desde el mismo GitHub Pages, sin depender de una CDN externa. El modelo se carga en portada, Garaje y Conducir; las páginas de datos no dependen del 3D. No se usan contenidos de Asphalt, Need for Speed o GTA.
 - Para probar localmente: `python -m http.server 4173 --directory docs`, luego abrir `http://localhost:4173`.
 - `node test-frontend.cjs`: formatos de CSV, entradas de muestra, enlaces y controles de privacidad. `node --check docs/drive.mjs`: sintaxis del módulo 3D. Prueba las rutas en navegadores de escritorio y móvil con información ficticia.
 - Los archivos Apps Script en la raíz y en `private-app/` son prototipos **no activos** en la web pública. No se reemplaza el formulario por un servicio anónimo que ejecute con permisos del propietario. Cualquier integración directa debe verificarse con una hoja ficticia y una sesión autenticada antes de apuntar a la base real.
