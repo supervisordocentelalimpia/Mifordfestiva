@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121916"><meta name="referrer" content="no-referrer">
-<title>Mi Festiva · Garaje y mantenimiento</title>
+<title>Mi Festiva · Mantenimiento</title>
 <script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js","three/addons/":"./vendor/examples/jsm/"}}</script>
 <style>
 :root{color-scheme:dark;--bg:#121916;--surface:#19221e;--line:#37443c;--ink:#f2efe4;--soft:#bdc8bd;--mint:#a6e0d2;--ivory:#e8e4d6;--dim:#2a3830;--page:min(1120px,100% - 36px)}
@@ -33,14 +33,37 @@ body{background:radial-gradient(ellipse at 50% 10%,#17272b 0%,var(--bg) 48rem);-
 .history-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.history-summary .card{margin:0}.strip{background:#19272a;border-color:#3a5053;border-radius:13px}.strip summary{cursor:pointer;font-weight:740}
 @media(max-width:740px){:root{--page:calc(100% - 27px)}.top{min-height:51px}.nav .wrap{gap:3px}.nav a{padding:0 9px;min-height:42px;font-size:.8rem}.hero .wrap{grid-template-columns:1fr;gap:16px;padding:24px 0 19px}.hero-visual{grid-row:2;border-radius:13px}.hero-visual>div:first-child{min-height:231px}.hero h1{margin:8px 0 9px;font-size:clamp(3.1rem,13vw,5.35rem)}.hero .intro{margin:7px 0 13px}.hero-info{padding:8px 11px}.hero .btn{min-height:45px;padding:8px 12px}.nav a{flex:1}.screen{min-height:200px}}
 </style>
-<link rel="stylesheet" href="./taller.css?v=12"><link rel="stylesheet" href="./garage-home.css?v=13">
+<link rel="stylesheet" href="./taller.css?v=12"><link rel="stylesheet" href="./garage-home.css?v=13"><link rel="stylesheet" href="./service.css?v=14">
 </head><body>
-<header class="banner"><div class="wrap top"><a href="#inicio" class="wordmark">Mi <span>Festiva</span></a><span class="micro place">Maracaibo, Vzla.</span></div></header>
-<nav class="nav" aria-label="Secciones"><div class="wrap"><a href="#inicio">Inicio</a><a href="#historial">Historial</a><a href="#ficha">Ficha</a><a href="#garaje">Garaje</a><a href="#simulador">Conducir</a><a href="#revision">Revisión</a></div></nav>
+<header class="banner"><div class="wrap top"><a href="#inicio" class="wordmark">Mi <span>Festiva</span></a><span class="micro place">Mi carro · Maracaibo</span></div></header>
+<nav class="nav" aria-label="Secciones"><div class="wrap"><a href="#inicio">Inicio</a><a href="#historial">Historial</a><a href="#pendientes">Pendientes</a><a href="#revision">Revisar</a><a href="#ficha">Mi carro</a></div></nav>
 <main>
-<section id="inicio" aria-labelledby="home-title">
+<section id="inicio" class="wrap service-home" aria-labelledby="service-title">
+<header class="service-header"><div><p class="overline">MI VEHÍCULO</p><h1 id="service-title">Ford Festiva</h1><p>1993 · Automático · Turquesa</p></div><a class="svc-btn primary" href="#historial?accion=nuevo">+ Registrar trabajo</a></header>
+<div class="service-overview">
+ <section class="svc-block svc-odo"><div><p class="overline">ODÓMETRO</p><strong id="dash-odo">Sin lectura registrada</strong><p id="dash-odo-note" class="hint">Anota lo que marca el tablero.</p></div><a class="svc-link" href="#ficha?accion=odometro">Actualizar <span aria-hidden="true">›</span></a></section>
+ <section class="svc-block svc-next"><div><p class="overline">PRÓXIMO PENDIENTE</p><strong id="dash-next">No hay pendientes anotados</strong><p id="dash-next-note" class="hint">Úsalo para lo que quieras revisar con el mecánico.</p></div><a class="svc-link" href="#pendientes">Ver pendientes <span aria-hidden="true">›</span></a></section>
+</div>
+<div class="service-sections">
+ <section class="svc-block service-recent" aria-labelledby="recent-title"><div class="svc-head"><div><p class="overline">TRABAJOS Y SERVICIOS</p><h2 id="recent-title">Historial reciente</h2></div><a class="svc-link" href="#historial">Ver todo <span aria-hidden="true">›</span></a></div><div id="dash-recent" class="svc-records"><article><p class="hint">Diciembre de 2023 · Adquisición</p><b>Compra del Festiva</b></article></div><p class="hint svc-empty" id="dash-history-note">Es el único registro de referencia. Agrega lo que ya se le ha hecho o abre tu hoja de Google.</p></section>
+ <section class="service-links" aria-label="Acciones rápidas">
+  <a href="#pendientes?accion=nuevo"><span class="service-icon" aria-hidden="true">+</span><span><b>Agregar pendiente</b><small>Algo por revisar o llevar al taller</small></span><span class="row-arrow" aria-hidden="true">›</span></a>
+  <a href="#revision"><span class="service-icon" aria-hidden="true">✓</span><span><b>Revisar el carro</b><small id="dash-review-note">Cauchos, luces, fluidos y más</small></span><span class="row-arrow" aria-hidden="true">›</span></a>
+  <a href="#ficha"><span class="service-icon" aria-hidden="true">▤</span><span><b>Ver ficha y foto</b><small>Datos del carro y foto de tu dispositivo</small></span><span class="row-arrow" aria-hidden="true">›</span></a>
+ </section>
+</div>
+<div class="service-privacy"><p><strong>En este dispositivo.</strong> Lo que registres aquí no se sincroniza. Para consultar registros entre dispositivos, usa tu hoja de Google con acceso privado.</p><a class="svc-link sheet-link" target="_blank" rel="noopener">Abrir Google Sheets ↗</a></div>
+</section>
+<section id="pendientes" class="wrap screen practical-view" aria-labelledby="pending-title" hidden>
+<header class="svc-head"><div><p class="overline">MANTENIMIENTO</p><h2 id="pending-title">Pendientes</h2><p class="hint">Reparaciones, repuestos o revisiones por hacer.</p></div><button class="svc-btn primary" id="pending-add" type="button" aria-expanded="false" aria-controls="pending-form">+ Agregar pendiente</button></header>
+<form id="pending-form" class="svc-block service-form" hidden><div class="svc-form-grid"><label class="span">¿Qué falta hacer? <input name="label" maxlength="130" required placeholder="Ej. Revisar ruido en la rueda derecha"></label><label>Fecha objetivo (opcional)<input name="due" type="date"></label><label>Prioridad<select name="priority"><option value="normal">Normal</option><option value="alta">Alta</option></select></label></div><div class="actions"><button class="svc-btn primary" type="submit">Guardar pendiente</button><button class="svc-btn" id="pending-cancel" type="button">Cancelar</button></div></form>
+<p id="pending-status" role="status" class="hint"></p><div id="pending-list" class="svc-stack"></div>
+<section class="svc-block pending-flags"><h3>Marcado en la lista de revisión</h3><div id="pending-flags"></div><a class="svc-link" href="#revision">Abrir lista de revisión ›</a></section>
+<details class="svc-block" id="completed-details" hidden><summary>Resueltos <span id="completed-count"></span></summary><div id="pending-done" class="svc-stack"></div></details>
+</section>
+<section id="guias" aria-labelledby="visual-title" hidden>
 <div class="wrap workshop">
- <header class="workshop-head"><div><p class="micro">Ford Festiva automático · Maracaibo</p><h1 id="home-title">Mi Festiva</h1></div><a class="btn" href="#ficha">Datos del carro</a></header>
+ <header class="workshop-head"><div><p class="micro">Ford Festiva automático · Maracaibo</p><h1 id="visual-title">Guías de revisión</h1></div><a class="btn" href="#revision">Volver a la lista</a></header>
  <div class="workshop-grid">
   <div class="visual-shell">
    <div class="visual-inner"><div id="garage-diagram" class="work-diagram"></div><div id="hero-stage" class="stage" hidden aria-label="Modelo ilustrativo del Festiva"></div></div>
@@ -53,12 +76,11 @@ body{background:radial-gradient(ellipse at 50% 10%,#17272b 0%,var(--bg) 48rem);-
    <div id="work-component-list" class="work-component-list"></div>
   </section>
  </div>
- <div class="home-worklinks"><a href="#historial" class="home-worklink"><span class="micro">01 · Servicios y reparaciones</span><strong>Historial de mantenimiento</strong><span id="home-recent">Consulta lo que se le ha hecho</span></a><a href="#revision" class="home-worklink"><span class="micro">02 · Antes de salir</span><strong>Lista de revisión</strong><span>Haz la vuelta exterior y guarda lo que revisaste.</span></a><a href="#simulador" class="home-worklink"><span class="micro">03 · Circuito arcade</span><strong>Conducir</strong><span>Maneja desde la cabina o con cámara exterior.</span></a></div>
  <dialog id="guide-dialog" class="guide-dialog" aria-labelledby="guide-title"><div class="guide-inner"><header><div><p class="micro kicker" id="guide-region"></p><h2 id="guide-title"></h2></div><form method="dialog"><button class="btn guide-close" aria-label="Cerrar guía">Cerrar</button></form></header><dl><dt>Qué mirar</dt><dd id="guide-look"></dd><dt>Señales de un problema</dt><dd id="guide-sign"></dd><dt>Cuándo llevarlo al taller</dt><dd id="guide-service"></dd></dl><p class="guide-record" id="guide-record"></p><div class="actions"><a class="btn primary" id="guide-add" href="#revision">Registrar revisión</a><a class="btn" id="guide-source" target="_blank" rel="noopener">Ver fuente general ↗</a></div></div></dialog>
 </div></section>
-<section id="historial" class="wrap screen" aria-labelledby="history-title" hidden><div class="headline"><div><p class="micro kicker">Servicios y reparaciones</p><h2 id="history-title">Historial de mantenimiento</h2><p class="muted">Servicios, reparaciones, kilometraje y comprobantes.</p></div><a class="btn form-link" target="_blank" rel="noopener">Registrar en Google ↗</a></div>
+<section id="historial" class="wrap screen practical-view" aria-labelledby="history-title" hidden><div class="headline"><div><p class="micro kicker">Servicios y reparaciones</p><h2 id="history-title">Historial de mantenimiento</h2><p class="muted">Servicios, reparaciones, kilometraje y comprobantes.</p></div><a class="btn form-link" target="_blank" rel="noopener">Registrar en Google ↗</a></div>
 <div id="history-first" class="history-first"><span class="micro">Adquisición · Diciembre de 2023</span><strong>El Festiva llegó a casa</strong><span>Primer registro disponible. No hay reparaciones precargadas.</span></div>
-<section class="journal-panel" aria-labelledby="journal-title"><h3 id="journal-title">Trabajos guardados en este navegador</h3><p class="muted">Agrega y consulta trabajos aquí mismo. No se envían a Google Sheets ni se comparten con otros dispositivos. Descarga un respaldo antes de borrar los datos del navegador.</p>
+<section class="journal-panel" aria-labelledby="journal-title"><h3 id="journal-title">Trabajos guardados en este navegador</h3><p class="muted">Lo que anotes aquí se queda en este dispositivo. Para guardar con comprobante en la hoja privada, usa «Registrar en Google».</p>
 <div class="actions"><button class="btn primary" id="journal-start" aria-expanded="false" aria-controls="journal-form" type="button">Agregar trabajo</button><button class="btn" data-journal-backup type="button">Descargar respaldo</button></div>
 <p id="journal-status" class="journal-status" role="status"></p>
 <form id="journal-form" hidden><h3 id="journal-form-title">Nuevo trabajo</h3><div class="journal-grid">
@@ -76,14 +98,23 @@ body{background:radial-gradient(ellipse at 50% 10%,#17272b 0%,var(--bg) 48rem);-
 <div id="journal-records"></div><details><summary>Restaurar desde un respaldo</summary><label for="journal-restore">Selecciona el archivo JSON de Mi Festiva: </label><input id="journal-restore" type="file" accept=".json,application/json"></details></section>
 <h3>Importar trabajos de Google Sheets</h3><p class="muted" id="history-count" hidden></p><div class="filters" id="filters" hidden><label class="sr" for="filter">Buscar en el historial</label><input id="filter" type="search" placeholder="Buscar en el historial"><label class="sr" for="type">Filtrar por tipo</label><select id="type"><option value="">Todos los tipos</option></select></div><div id="next" class="strip" hidden></div><div id="costs" class="strip" hidden></div><div id="entries"></div>
 <aside class="strip"><h3>Registros privados</h3><p class="muted">Abre Google Sheets para ver o editar tus registros y comprobantes con tu cuenta de Google.</p><div class="actions"><a class="btn" id="open-sheet" target="_blank" rel="noopener">Abrir hoja de Google ↗</a></div><details class="section-gap"><summary>Abrir una copia local (opcional)</summary><p class="muted tiny">Si ya tienes un CSV de tu hoja, puedes abrirlo aquí sin subirlo. No se guarda al cerrar.</p><div class="actions"><button class="btn" id="import-btn">Abrir un CSV</button><button class="btn" id="forget" hidden>Quitar archivo de la pantalla</button><input hidden type="file" id="import-file" accept=".csv,text/csv" multiple></div><p class="message" id="import-message" role="status"></p></details></aside></section>
-<section id="revision" class="wrap screen" aria-labelledby="inspection-title" hidden>
-<div class="headline"><div><p class="micro kicker">Ficha de inspección</p><h2 id="inspection-title">Lista de revisión del Festiva</h2><p class="muted">Para tu Festiva automático de cinco puertas. Empieza por frenos y cauchos; los elementos marcados «Taller» son para confirmar con el mecánico.</p></div><button class="btn" data-journal-backup type="button">Descargar respaldo</button></div>
+<section id="revision" class="wrap screen practical-view" aria-labelledby="inspection-title" hidden>
+<div class="headline"><div><p class="micro kicker">Ficha de inspección</p><h2 id="inspection-title">Lista de revisión del Festiva</h2><p class="muted">Para tu Festiva automático de cinco puertas. Empieza por frenos y cauchos; los elementos marcados «Taller» son para confirmar con el mecánico.</p></div><a class="btn" href="#guias">Ver guías por componente</a></div>
 <div class="cards"><div class="card"><p class="micro">Marcados</p><b id="check-count">0</b></div><div class="card"><p class="micro">Requieren atención</p><b id="check-flags">0</b></div></div>
 <div class="check-top"><progress id="check-meter" value="0" aria-label="Avance del checklist"></progress><p class="tiny muted" role="status" id="check-status">Guardado solo en este navegador. «Sin novedad» no certifica seguridad.</p></div>
 <div id="check-groups"></div>
 <p class="check-warning">Si los frenos no responden bien, hay olor fuerte a combustible o el motor se recalienta, no sigas conduciendo y pide asistencia.</p>
 <aside class="strip site-refs"><h3>La versión exacta importa</h3><p class="muted">El <a href="https://xr793.com/wp-content/uploads/2019/03/1993-Ford-Festiva.pdf#page=5" target="_blank" rel="noopener">folleto Ford de 1993</a> sirve de referencia de época, no confirma el motor ni la caja instalada en tu carro en Venezuela. Confirma ambos con el taller antes de elegir fluido, repuestos o intervalos de servicio.</p><p class="muted"><a href="https://www.carcarekiosk.com/videos/Ford" target="_blank" rel="noopener">CarCareKiosk</a> no lista el Festiva 1993; el Fiesta es otro modelo. Aquí se usa su formato visual y solo guías generales aplicables, no videos de reparación de otros carros.</p><p class="muted">Tu checklist anterior se incorporó como guía: luces altas y bajas, vidrios y espejos, revisión por cada caucho y equipo de emergencia. Los resultados de aquella revisión no cuentan como actuales.</p></aside></section>
-<section id="ficha" class="wrap screen" aria-labelledby="spec-title" hidden><div class="headline"><div><p class="micro kicker">Datos del vehículo</p><h2 id="spec-title">La ficha del 93</h2></div></div><div class="cards"><div class="card"><p class="micro">Marca y modelo</p><b>Ford Festiva</b></div><div class="card"><p class="micro">Año</p><b>1993</b></div><div class="card"><p class="micro">Transmisión</p><b>Automática</b></div><div class="card"><p class="micro">Color</p><b>Turquesa</b></div><div class="card"><p class="micro">Adquirido</p><b>Diciembre de 2023</b></div><div class="card"><p class="micro">Odómetro</p><b id="spec-odo">Por confirmar</b></div><div class="card"><p class="micro">Motor / cilindrada</p><b>Por confirmar</b></div></div><p class="muted tiny">Sin placa, VIN ni documentos personales en la web pública.</p></section>
+<section id="ficha" class="wrap screen practical-view" aria-labelledby="spec-title" hidden>
+<header class="svc-head"><div><p class="overline">MI VEHÍCULO</p><h2 id="spec-title">Datos del Festiva</h2></div></header>
+<div class="vehicle-layout">
+ <div class="svc-block vehicle-photo"><img id="vehicle-photo" alt="Foto del Festiva seleccionada en este dispositivo" hidden><div id="photo-empty"><b>Tu foto del Festiva</b><p class="hint">Si eliges una foto, solo se queda en este dispositivo.</p></div><div class="actions"><button id="pick-vehicle-photo" class="svc-btn" type="button">Elegir foto</button><button class="svc-btn" id="remove-vehicle-photo" type="button" hidden>Quitar foto</button><input id="vehicle-photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif" hidden></div><p id="vehicle-photo-status" class="hint" role="status"></p></div>
+ <div class="svc-block"><h3>Datos confirmados</h3><dl class="vehicle-facts"><div><dt>Marca y modelo</dt><dd>Ford Festiva</dd></div><div><dt>Año</dt><dd>1993</dd></div><div><dt>Transmisión</dt><dd>Automática</dd></div><div><dt>Color</dt><dd>Turquesa</dd></div><div><dt>Adquirido</dt><dd>Diciembre de 2023</dd></div><div><dt>Motor / cilindrada</dt><dd>Por confirmar</dd></div><div><dt>Odómetro</dt><dd id="spec-odo">Sin lectura registrada</dd></div></dl>
+ <button class="svc-btn" id="odo-open" type="button" aria-controls="odo-form" aria-expanded="false">Actualizar odómetro</button>
+ <form class="service-form" id="odo-form" hidden><div class="svc-form-grid"><label>Lectura <input name="value" type="number" min="0" max="9999999" step="1" inputmode="numeric" required></label><label>Unidad<select name="unit"><option value="km">km</option><option value="mi">mi</option></select></label><label class="span">Fecha de la lectura<input name="date" type="date" required></label></div><div class="actions"><button type="submit" class="svc-btn primary">Guardar lectura</button><button type="button" class="svc-btn" id="odo-cancel">Cancelar</button></div></form><p id="odo-status" role="status" class="hint"></p></div>
+</div>
+<details class="svc-block extras"><summary>Garaje 3D y simulador</summary><p class="hint">El modelo es ilustrativo. No reemplaza las fotos del carro ni se usa para el mantenimiento.</p><div class="actions"><a class="svc-btn" href="#garaje">Explorar modelo 3D</a><a class="svc-btn" href="#simulador">Conducir</a></div></details>
+</section>
 <section id="garaje" class="wrap screen" aria-labelledby="garage-title" hidden><div class="headline"><div><p class="micro kicker">Taller visual</p><h2 id="garage-title">Garaje</h2></div></div><div id="garage-stage" class="stage"></div><aside class="strip"><h3>Tus fotos del Festiva</h3><p class="muted">Selecciona tus fotos reales para verlas aquí. Se abren solo en esta pestaña; no se publican ni se suben al sitio.</p><input id="photo-files" type="file" accept="image/*" multiple aria-label="Abrir fotos privadas"><div class="photos" id="photos"></div></aside></section>
 <section id="simulador" class="wrap screen" aria-labelledby="drive-title" hidden><div class="headline"><div><p class="micro kicker holo-chip">Pista de pruebas</p><h2 id="drive-title" class="holo-word">Una vuelta</h2><p class="muted">Conducción arcade en un circuito cerrado. No simula las prestaciones mecánicas del Festiva real.</p></div></div><div id="drive-stage" class="stage"></div></section>
 </main>
@@ -101,27 +132,28 @@ function sheetFromHash(){
  return '';
 }
 let approvedSheet=sheetFromHash();
-by('open-sheet').href=approvedSheet||sheetsSearch;
-const pages=['inicio','historial','ficha','garaje','simulador','revision'];
+function updateSheetLinks(){document.querySelectorAll('.sheet-link,#open-sheet').forEach(a=>a.href=approvedSheet||sheetsSearch);}
+updateSheetLinks();
+const pages=['inicio','historial','pendientes','ficha','garaje','simulador','revision','guias'];
 let active='', activeCamera='', generation=0, cleanup=null, heroOpen=false;
 async function route(){
  const slug=location.hash.slice(1).split('?')[0];
  const next=pages.includes(slug)?slug:'inicio';
- const component=new URLSearchParams(location.hash.split('?')[1]||'').get('item');
- const supplied=sheetFromHash();if(supplied){approvedSheet=supplied;by('open-sheet').href=approvedSheet;}
+ const params=new URLSearchParams(location.hash.split('?')[1]||'');const component=params.get('item'), action=params.get('accion');
+ const supplied=sheetFromHash();if(supplied){approvedSheet=supplied;updateSheetLinks();}
  const camera=next==='simulador'&&new URLSearchParams(location.hash.split('?')[1]||'').get('cam')==='interior'?'interior':'';
  if(active===next&&camera===activeCamera){if(next==='revision'&&component)openInspection(component);return;}
  activeCamera=camera;
  generation++;const g=generation;
  if(cleanup){cleanup();cleanup=null;}
- if(active==='inicio')by('hero-stage').replaceChildren();
+ if(active==='guias')by('hero-stage').replaceChildren();
  if(active==='garaje')by('garage-stage').replaceChildren();
  if(active==='simulador')by('drive-stage').replaceChildren();
  pages.forEach(p=>by(p).hidden=p!==next);
- document.querySelectorAll('nav a').forEach(link=>link.hash==='#'+next?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current'));
- const moved=!!active;active=next;if(moved)window.scrollTo(0,0);
+ document.querySelectorAll('nav a').forEach(link=>link.hash==='#'+(next==='guias'?'revision':['simulador','garaje'].includes(next)?'ficha':next)?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current'));
+ const moved=!!active;active=next;document.body.dataset.view=next;if(moved)window.scrollTo(0,0);
  if(next==='revision'&&component)openInspection(component);
- if(next==='inicio'){if(heroOpen)await mountVisual(by('hero-stage'),'hero','',g);return;}
+ if(next==='guias'){if(heroOpen)await mountVisual(by('hero-stage'),'hero','',g);return;}
  if(!['garaje','simulador'].includes(next))return;
  await mountVisual(by(next==='garaje'?'garage-stage':'drive-stage'),next==='garaje'?'garage':'drive',camera,g);
 }
@@ -130,7 +162,7 @@ function openInspection(key){
  requestAnimationFrame(()=>{const row=by('check-'+key.replace(':','-'));if(row){row.closest('details').open=true;row.scrollIntoView({block:'center'});row.querySelector('select').focus({preventScroll:true});}});
 }
 addEventListener('festiva:view',e=>{
- heroOpen=e.detail==='3d';if(active!=='inicio')return;
+ heroOpen=e.detail==='3d';if(active!=='guias')return;
  const g=++generation;if(cleanup){cleanup();cleanup=null;}
  const mount=by('hero-stage');mount.replaceChildren();if(heroOpen)mountVisual(mount,'hero','',g);
 });
@@ -206,7 +238,8 @@ function render(){
  const entries=by('entries');entries.replaceChildren();
  const list=[...records].sort((a,b)=>b.sort-a.sort);
  by('history-first').hidden=records.length>0;
- by('spec-odo').textContent=list.find(r=>r.odo)?.odo||'Por confirmar';
+ window.festivaImported=list.filter(r=>r.type!=='Pendiente').slice(0,3).map(r=>({label:r.description,date:r.date,system:r.system,odo:r.odo||''}));
+ dispatchEvent(new Event('festiva:data'));
  const plan=by('next');const due=list.filter(r=>r.nextDate||r.nextKm).sort((a,b)=>(dateKey(a.nextDate)||Infinity)-(dateKey(b.nextDate)||Infinity));
  plan.replaceChildren();plan.hidden=!due.length;if(due.length){plan.append(node('h3','Próximos trabajos'));for(const r of due)plan.append(node('p',[r.description,r.nextDate,r.nextKm&&('Al llegar a '+r.nextKm+' km')].filter(Boolean).join(' · '),'muted'));}
  const cost=by('costs');const totals=new Map();for(const r of list)if(r.amount&&r.currency)totals.set(r.currency,(totals.get(r.currency)||0)+r.amount);cost.replaceChildren();cost.hidden=!totals.size;
@@ -251,4 +284,4 @@ by('photo-files').onchange=e=>{
  if(!urls.length&&e.target.files.length)wall.append(node('p','Prueba con una copia JPG, PNG o WebP.','notice'));
 };
 })();
-</script><script type="module" src="./mantenimiento.mjs?v=13"></script><script type="module" src="./garage-home.mjs?v=13"></script></body></html>
+</script><script type="module" src="./mantenimiento.mjs?v=14"></script><script type="module" src="./garage-home.mjs?v=14"></script><script type="module" src="./service.mjs?v=14"></script></body></html>

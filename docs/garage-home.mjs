@@ -1,4 +1,4 @@
-import {lastInspection} from './mantenimiento.mjs?v=13';
+import {lastInspection} from './mantenimiento.mjs?v=14';
 const carcare='https://www.carcarekiosk.com/maintenance/';
 const safety='https://www.nhtsa.gov/summer-driving-tips';
 const guides={
@@ -55,7 +55,7 @@ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 function setView(view){
  current=view;
  const three=view==='3d', key=three?'exterior':view, part=guides[key];
- document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+ document.querySelectorAll('#guias button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
  stage.hidden=!three;diagram.hidden=three;
  diagram.innerHTML='<svg class="garage-schematic" viewBox="0 0 800 360" aria-hidden="true">'+art[key]+'</svg><span class="diagram-mark" aria-hidden="true">'+part.mark+'</span>';
  el('view-caption').textContent=three?'Arrastra para girar. Pellizca para acercar. El modelo es ilustrativo.':key==='exterior'?'Toca un punto para abrir su guía de revisión.':'Diagrama orientativo, no un plano del carro.';
@@ -66,5 +66,5 @@ function setView(view){
  });
  dispatchEvent(new CustomEvent('festiva:view',{detail:view}));
 }
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.querySelectorAll('#guias button[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
 setView('exterior');

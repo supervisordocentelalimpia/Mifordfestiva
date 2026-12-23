@@ -73,7 +73,34 @@ function byDate(x) {
 }
 const nkey=(g,i)=>g+':'+i;
 const validKeys=new Set(groups.flatMap((g,gi)=>g[1].map((_,ii)=>nkey(gi,ii))));
-let records=[],check={},filter='',storage=true,editId='';
+let records=[],check={},plan={odo:null,items:[]},filter='',storage=true,editId='';
+const dayRE=/^\d{4}-\d\d-\d\d$/;
+function cleanPlan(source){
+ const src=source&&typeof source==='object'?source:{};
+ const o=src.odo, value=String(o?.value??'');
+ const odo=/^\d{1,7}$/.test(value)&&dayRE.test(o.date)?{value:String(+value),unit:o.unit==='mi'?'mi':'km',date:o.date}:null;
+ const items=[];const seen=new Set();
+ if(Array.isArray(src.items))for(const entry of src.items.slice(0,250)){
+  const id=clean(entry?.id,70),label=clean(entry?.label,130);
+  if(!id||!label||seen.has(id))continue;seen.add(id);
+  items.push({id,label,due:dayRE.test(entry.due)?entry.due:'',priority:entry.priority==='alta'?'alta':'normal',done:dayRE.test(entry.done)?entry.done:''});
+ }
+ return {odo,items};
+}
+export const dateToday=today;
+export function serviceState(){
+ return {odo:plan.odo&&{...plan.odo},items:plan.items.map(x=>({...x})),
+  recent:[...records].sort((a,b)=>byDate(b).localeCompare(byDate(a))).slice(0,3).map(x=>({label:x.work,date:x.date,system:x.system,type:x.type})),
+  lastOdo:[...records].filter(r=>r.odo).sort((a,b)=>byDate(b).localeCompare(byDate(a))).map(r=>({value:r.odo,unit:r.unit,date:r.date,sort:byDate(r).slice(0,10)}))[0]||null,
+  flags:Object.entries(check).filter(([,x])=>x.state==='flag').map(([key,x])=>{const [g,i]=key.split(':').map(Number);return {key,date:x.date,label:groups[g][1][i][0]};})
+ };
+}
+export function saveServiceState(source){
+ const prev=plan;plan=cleanPlan(source);
+ if(!persist()){plan=prev;return false;}
+ updateSummary();return true;
+}
+
 function sanitizeRec(r) {
  if(!r||typeof r!=='object')return null;
  const id=clean(r.id,90), date=clean(r.date,45), work=clean(r.work,220), notes=clean(r.notes,600), created=clean(r.created,37);
@@ -89,11 +116,11 @@ function sanitizeChecks(s) {
 function read(){
  try {
   const saved=JSON.parse(localStorage.getItem(KEY)||'null');
-  if(saved?.version===1){records=Array.isArray(saved.records)?saved.records.slice(0,700).map(sanitizeRec).filter(Boolean):[];check=sanitizeChecks(saved.check);}
+  if(saved?.version===1){records=Array.isArray(saved.records)?saved.records.slice(0,700).map(sanitizeRec).filter(Boolean):[];check=sanitizeChecks(saved.check);plan=cleanPlan(saved.plan);}
  }catch{storage=false}
 }
 function persist(){
- try{localStorage.setItem(KEY,JSON.stringify({version:1,records,check}));storage=true;}
+ try{localStorage.setItem(KEY,JSON.stringify({version:1,records,check,plan}));storage=true;}
  catch{storage=false}
  return storage;
 }
@@ -107,6 +134,7 @@ function updateSummary(){
  if(el('home-recent'))el('home-recent').textContent=recent[0]?'Último trabajo: '+recent[0].work:'Ver el primer registro y agregar trabajos.';
  if(el('home-local-odo')){const r=recent.find(x=>x.odo);el('home-local-odo').textContent=r?r.odo+' '+r.unit:'Por confirmar';}
  if(el('check-meter')){el('check-meter').max=maxCheck;el('check-meter').value=marked;}
+ dispatchEvent(new Event('festiva:data'));
 }
 function renderHistory(){
  const list=el('journal-records');list.replaceChildren();
@@ -155,7 +183,7 @@ function mountChecks(){
  }
 }
 function backup(){
- const blob=new Blob([JSON.stringify({version:1,records,check},null,2)],{type:'application/json'});
+ const blob=new Blob([JSON.stringify({version:1,records,check,plan},null,2)],{type:'application/json'});
  const href=URL.createObjectURL(blob),a=make('a');a.href=href;a.download='mi-festiva-respaldo-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),20000);
 }
 if(el('journal-form')){
@@ -179,7 +207,7 @@ if(el('journal-form')){
    const map=new Map(records.map(r=>[r.id,r]));
    for(const r0 of src.records){const r=sanitizeRec(r0);if(!r)throw Error();if(!map.has(r.id))map.set(r.id,r);}
    if(map.size>700)throw Error();
-   records=[...map.values()];check={...sanitizeChecks(src.check),...check};const ok=persist();renderHistory();mountChecks();updateSummary();status(ok?'Respaldo combinado: conservé los registros existentes.':'Respaldo abierto, pero el navegador no lo pudo guardar.');
+   records=[...map.values()];check={...sanitizeChecks(src.check),...check};const incoming=cleanPlan(src.plan), merged=new Map(plan.items.map(x=>[x.id,x]));for(const item of incoming.items)if(!merged.has(item.id))merged.set(item.id,item);plan=cleanPlan({odo:plan.odo||incoming.odo,items:[...merged.values()]});const ok=persist();renderHistory();mountChecks();updateSummary();status(ok?'Respaldo combinado: conservé los registros existentes.':'Respaldo abierto, pero el navegador no lo pudo guardar.');
   }catch{status('No se pudo leer ese archivo. Elige un respaldo JSON de Mi Festiva.');}
  };
  renderHistory();mountChecks();updateSummary();
